@@ -840,7 +840,8 @@
       removeOldAudio: false,
       audioCache: {},
       theme: 'pala',
-      layout: 'grid'
+      layout: 'grid',
+      syncQueue: []
     };
 
     const LS = 'kf_fast_v2_';
@@ -943,8 +944,10 @@
       });
     }
 
+    const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbwgFKs8FF0HARiErX3oSpwXK2U9WLznP063A5Kf0Id3I9zUTa_-8Ya5GepqPclVjg7xUg/exec';
     function getRemoteApiUrl() {
-      return (lsGet('apiUrl', '') || '').trim();
+      const saved = (lsGet('apiUrl', '') || '').trim();
+      return saved || DEFAULT_API_URL;
     }
 
     // Panggilan backend: otomatis pakai google.script.run (Web GAS) atau fetch POST (APK Android)
@@ -1360,13 +1363,18 @@
       const subMsg = state.pendingAudio ? 'Mengunggah audio ke Google Drive & menyimpan ke Spreadsheet...' : 'Menyimpan kosakata & audio...';
       const res = await gasCall('saveEntry', { token: state.session.token, entry }, isEdit ? 'Menyimpan perubahan...' : 'Menambahkan kosakata...', subMsg);
 
-      if (res.localMode) {
+      if (res.localMode || (!navigator.onLine && !IS_GAS)) {
+        const localId = isEdit ? id : ('OFF-KF-' + Date.now().toString(36).toUpperCase());
+        const savedObj = { ...entry, id: localId };
         if (isEdit) {
           const i = state.entries.findIndex((x) => x.id === id);
-          if (i !== -1) state.entries[i] = { ...state.entries[i], ...entry };
+          if (i !== -1) state.entries[i] = { ...state.entries[i], ...savedObj };
         } else {
-          state.entries.unshift({ ...entry, id: 'KF-' + Date.now().toString(36).toUpperCase() });
+          state.entries.unshift(savedObj);
         }
+        state.syncQueue.push({ queueId: 'Q-' + Date.now(), op: 'save', payload: savedObj });
+        lsSet('queue', state.syncQueue);
+        toast('Tersimpan offline. Akan otomatis terunggah saat online!', 'warn');
       } else if (res.ok && res.entry) {
         if (isEdit) {
           const i = state.entries.findIndex((x) => x.id === id);
@@ -1394,7 +1402,12 @@
       const ok = await askConfirm('Yakin ingin menghapus kosakata ini dari database?');
       if (!ok) return;
       const res = await gasCall('deleteEntry', { token: state.session.token, id }, 'Menghapus kosakata...', 'Menyimpan pembaruan kamus');
-      if (!res.localMode && !res.ok) return toast(res.error || 'Gagal menghapus.', 'err');
+      if (res.localMode) {
+        state.syncQueue.push({ queueId: 'QD-' + Date.now(), op: 'delete', payload: { id } });
+        lsSet('queue', state.syncQueue);
+      } else if (!res.ok) {
+        return toast(res.error || 'Gagal menghapus.', 'err');
+      }
       state.entries = state.entries.filter((x) => x.id !== id);
       lsSet('entries', state.entries);
       renderEntries();
@@ -1724,8 +1737,22 @@
       }
     }
 
+    async function flushSyncQueue(showLoad) {
+      if (!state.syncQueue || state.syncQueue.length === 0) return;
+      if (!state.session || !state.session.token) return;
+      if (!navigator.onLine && !IS_GAS) return;
+      const up = await gasCall('syncBatch', { token: state.session.token, queue: state.syncQueue }, 'Mengunggah data lokal...', 'Mengirim ' + state.syncQueue.length + ' perubahan ke server', !showLoad);
+      if (up && up.ok && Array.isArray(up.results)) {
+        const doneSet = new Set(up.results.filter((r) => r.ok).map((r) => r.queueId));
+        state.syncQueue = state.syncQueue.filter((q) => !doneSet.has(q.queueId));
+        lsSet('queue', state.syncQueue);
+        if (doneSet.size > 0 && showLoad) toast(doneSet.size + ' perubahan berhasil diunggah ke server!', 'ok');
+      }
+    }
+
     async function loadFromServer(showLoad) {
-      const res = await gasCall('bootstrap', {}, 'Menyinkronkan kamus...', 'Mengambil kata & pembaruan terbaru', !showLoad);
+      await flushSyncQueue(showLoad);
+      const res = await gasCall('bootstrap', {}, 'Menyinkronkan kamus...', 'Mengunduh kata & pembaruan terbaru dari server', !showLoad);
       if (res && res.ok && Array.isArray(res.entries)) {
         state.entries = res.entries;
         lsSet('entries', state.entries);
@@ -1733,7 +1760,8 @@
           applyBranding(res.branding);
           lsSet('branding', state.branding);
         }
-        if (res.ms !== undefined) $('speedBadge').textContent = `⚡ ${res.ms} ms • Offline siap`;
+        const qInfo = state.syncQueue.length > 0 ? ` • ${state.syncQueue.length} antre` : '';
+        if (res.ms !== undefined) $('speedBadge').textContent = `⚡ ${res.ms} ms • Offline siap${qInfo}`;
         renderEntries();
         if (showLoad) toast(`Tersinkron (${state.entries.length} kata). Mengunduh audio offline...`, 'ok');
         cacheMissingAudiosBackground();
@@ -1784,6 +1812,7 @@
       state.entries = lsGet('entries', SEED_ENTRIES);
       state.users = lsGet('users', LOCAL_USERS);
       state.favorites = lsGet('fav', []);
+      state.syncQueue = lsGet('queue', []);
       state.session = lsGet('session', null);
       applyTheme(lsGet('theme', 'pala'));
       applyLayout(lsGet('layout', 'grid'));
