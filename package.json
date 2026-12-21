@@ -1,0 +1,17 @@
+{
+  "name": "kamus-fakfak-indonesia",
+  "version": "1.0.0",
+  "description": "Aplikasi Kamus Bahasa Fakfak - Indonesia semi-online dengan backend Google Apps Script, Spreadsheet, dan Google Drive Audio.",
+  "private": true,
+  "scripts": {
+    "cap:init": "npx cap sync android",
+    "build:apk": "npx cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/android": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

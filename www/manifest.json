@@ -1,0 +1,10 @@
+{
+  "name": "Kamus Bahasa Fakfak-Indonesia",
+  "short_name": "Kamus Fakfak",
+  "description": "Lestarikan budaya Fakfak, kamus teks beserta audio.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#faf7f2",
+  "theme_color": "#065f46",
+  "lang": "id"
+}

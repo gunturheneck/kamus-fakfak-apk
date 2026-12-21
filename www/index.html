@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Kamus Bahasa Fakfak-Indonesia</title>
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="" />
+  <style>
+    :root {
+      --em-900: #064e3b;
+      --em-800: #065f46;
+      --em-600: #059669;
+      --em-50: #ecfdf5;
+      --pala-700: #92400e;
+      --pala-600: #b45309;
+      --pala-500: #d97706;
+      --pala-50: #fff7ed;
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --ink: #1c1917;
+      --muted: #57534e;
+      --line: #e7e5e4;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --radius: 14px;
+    }
+    /* ===== 6 TEMA WARNA ===== */
+    body[data-theme="laut"] {
+      --em-900: #1e3a8a; --em-800: #1d4ed8; --em-600: #2563eb; --em-50: #eff6ff;
+      --pala-700: #0e7490; --pala-600: #0891b2; --pala-500: #06b6d4; --pala-50: #ecfeff;
+      --bg: #f0f7ff;
+    }
+    body[data-theme="senja"] {
+      --em-900: #7f1d1d; --em-800: #991b1b; --em-600: #dc2626; --em-50: #fef2f2;
+      --pala-700: #9a3412; --pala-600: #c2410c; --pala-500: #f97316; --pala-50: #fff7ed;
+      --bg: #fff8f5;
+    }
+    body[data-theme="ungu"] {
+      --em-900: #4c1d95; --em-800: #5b21b6; --em-600: #7c3aed; --em-50: #f5f3ff;
+      --pala-700: #9d174d; --pala-600: #be185d; --pala-500: #ec4899; --pala-50: #fdf2f8;
+      --bg: #faf5ff;
+    }
+    body[data-theme="kopi"] {
+      --em-900: #292524; --em-800: #44403c; --em-600: #78350f; --em-50: #fef3c7;
+      --pala-700: #92400e; --pala-600: #b45309; --pala-500: #d97706; --pala-50: #fffbeb;
+      --bg: #f5f0e6;
+    }
+    body[data-theme="gelap"] {
+      --em-900: #0f172a; --em-800: #1e293b; --em-600: #10b981; --em-50: #064e3b;
+      --pala-700: #fbbf24; --pala-600: #f59e0b; --pala-500: #d97706; --pala-50: #451a03;
+      --bg: #0f172a; --card: #1e293b; --ink: #f1f5f9; --muted: #94a3b8; --line: #334155;
+    }
+    body[data-theme="gelap"] .input,
+    body[data-theme="gelap"] .select,
+    body[data-theme="gelap"] .textarea,
+    body[data-theme="gelap"] .btn-outline,
+    body[data-theme="gelap"] .chip { background: #0f172a; color: #f1f5f9; border-color: #334155; }
+    body[data-theme="gelap"] .entry-card,
+    body[data-theme="gelap"] .kpi,
+    body[data-theme="gelap"] .modal,
+    body[data-theme="gelap"] .loader-card { background: #1e293b; color: #f1f5f9; border-color: #334155; }
+    body[data-theme="gelap"] .bot-nav { background: rgba(15,23,42,.95); border-color: #334155; }
+    body[data-theme="gelap"] .entry-mean { color: #34d399; }
+    body[data-theme="gelap"] .entry-word { color: #f8fafc; }
+    body[data-theme="gelap"] th { background: #0f172a; color: #cbd5e1; }
+    body[data-theme="gelap"] td { border-top-color: #334155; }
+    body[data-theme="gelap"] .b-st { background: #334155; color: #cbd5e1; }
+    body[data-theme="gelap"] .ico-btn { background: #0f172a; border-color: #334155; color: #94a3b8; }
+    body[data-theme="gelap"] .seg { background: #0f172a; }
+    body[data-theme="gelap"] .seg button.active { background: #334155; color: #fff; }
+    body[data-theme="gelap"] .audio-box { background: #064e3b; border-color: #065f46; }
+    body[data-theme="gelap"] .loader-title { color: #f1f5f9; }
+
+    /* ===== 3 MODE TATA LETAK ===== */
+    body[data-layout="list"] .grid-entries { grid-template-columns: 1fr !important; gap: 7px; }
+    body[data-layout="list"] .entry-card { padding: 10px 14px; }
+    body[data-layout="list"] .entry-word { font-size: 15px; display: inline; margin-right: 8px; }
+    body[data-layout="list"] .entry-mean { font-size: 14px; display: inline; }
+    body[data-layout="list"] .entry-phon { display: inline; margin-right: 8px; }
+
+    body[data-layout="large"] .grid-entries { grid-template-columns: 1fr !important; gap: 12px; }
+    body[data-layout="large"] .entry-word { font-size: 22px; }
+    body[data-layout="large"] .entry-mean { font-size: 19px; }
+    body[data-layout="large"] .entry-phon { font-size: 14px; }
+    body[data-layout="large"] .ico-btn { width: 42px; height: 42px; font-size: 18px; }
+
+    .swatch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .swatch-btn {
+      border: 2px solid var(--line); border-radius: 12px; padding: 8px;
+      background: var(--card); color: var(--ink); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      font-size: 11px; font-weight: 700;
+    }
+    .swatch-btn.active { border-color: var(--pala-500); box-shadow: 0 0 0 2px rgba(217,119,6,.25); }
+    .swatch-dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.45;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* ===== HEADER ===== */
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--em-800); color: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,.12);
+    }
+    .hdr-inner {
+      max-width: 980px; margin: 0 auto; padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px; background: var(--pala-500);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand h1 { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand p { font-size: 11px; color: #d1fae5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hdr-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .pill-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 0; border-radius: 999px; padding: 6px 12px;
+      font-size: 12px; font-weight: 700; cursor: pointer; transition: .15s;
+    }
+    .pill-sync { background: rgba(255,255,255,.16); color: #fff; }
+    .pill-sync:hover { background: rgba(255,255,255,.26); }
+    .pill-auth { background: #fff; color: var(--em-800); }
+    .pill-auth:hover { background: #ecfdf5; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #6ee7b7; display: inline-block; }
+    .dot.offline { background: #fca5a5; }
+
+    /* Desktop tabs */
+    .top-nav { display: none; background: rgba(6,78,59,.45); border-top: 1px solid rgba(255,255,255,.12); }
+    .top-nav-inner { max-width: 980px; margin: 0 auto; padding: 0 14px; display: flex; gap: 4px; }
+    .nav-tab {
+      background: none; border: 0; border-bottom: 3px solid transparent;
+      color: #d1fae5; font-size: 13px; font-weight: 600; padding: 10px 14px; cursor: pointer;
+    }
+    .nav-tab.active { color: #fff; border-bottom-color: var(--pala-500); }
+
+    /* ===== MAIN ===== */
+    main { max-width: 980px; margin: 0 auto; padding: 16px 14px 88px; }
+    .hidden { display: none !important; }
+    .card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.04);
+    }
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+    /* Inputs & buttons */
+    .input, .select, .textarea {
+      width: 100%; border: 1px solid #d6d3d1; border-radius: 10px;
+      padding: 9px 12px; font-size: 13px; background: #fff; color: var(--ink);
+      outline: none; transition: border-color .15s, box-shadow .15s;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--em-600); box-shadow: 0 0 0 3px rgba(5,150,105,.15);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 0; border-radius: 10px; padding: 9px 14px; font-size: 13px;
+      font-weight: 700; cursor: pointer; transition: .15s; white-space: nowrap;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-primary { background: var(--em-800); color: #fff; }
+    .btn-primary:hover { background: var(--em-900); }
+    .btn-pala { background: var(--pala-600); color: #fff; }
+    .btn-pala:hover { background: var(--pala-700); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; color: var(--ink); border: 1px solid #d6d3d1; }
+    .btn-outline:hover { background: #f5f5f4; }
+    .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 8px; }
+
+    /* Direction toggle & chips */
+    .seg { display: inline-flex; background: #f5f5f4; padding: 3px; border-radius: 10px; }
+    .seg button {
+      border: 0; background: none; padding: 6px 10px; border-radius: 8px;
+      font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .seg button.active { background: #fff; color: var(--em-800); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0; border: 1px solid var(--line); background: #fff;
+      color: var(--muted); font-size: 12px; font-weight: 600;
+      padding: 5px 12px; border-radius: 999px; cursor: pointer;
+    }
+    .chip.active { background: var(--em-800); color: #fff; border-color: var(--em-800); }
+
+    /* Search */
+    .search-wrap { position: relative; }
+    .search-wrap input { padding-left: 38px; padding-right: 34px; background: #fafaf9; font-size: 14px; }
+    .search-ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #a8a29e; pointer-events: none; }
+    .search-clr {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      border: 0; background: none; font-size: 18px; color: #78716c; cursor: pointer;
+    }
+
+    /* Dictionary Grid */
+    .grid-entries { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .entry-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+      transition: border-color .15s, transform .15s;
+    }
+    .entry-card:hover { border-color: #6ee7b7; }
+    .entry-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .entry-main { min-width: 0; cursor: pointer; flex: 1; }
+    .badge {
+      display: inline-block; font-size: 10px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px; margin-right: 4px; margin-bottom: 4px;
+    }
+    .b-em { background: var(--em-50); color: var(--em-800); }
+    .b-st { background: #f5f5f4; color: var(--muted); }
+    .b-warn { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .entry-word { font-size: 16px; font-weight: 800; color: var(--ink); word-break: break-word; }
+    .entry-phon { font-size: 11px; color: #78716c; font-style: italic; }
+    .entry-mean { font-size: 14px; font-weight: 700; color: var(--em-800); margin-top: 2px; word-break: break-word; }
+    .ico-btn {
+      width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line);
+      background: #fafaf9; color: #a8a29e; display: inline-flex; align-items: center;
+      justify-content: center; cursor: pointer; flex-shrink: 0;
+    }
+    .ico-btn.has-audio { background: var(--pala-50); border-color: #fed7aa; color: var(--pala-700); }
+    .ico-btn.fav { background: #fffbeb; border-color: #fde68a; color: #f59e0b; }
+
+    /* Form Grid */
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .label { display: block; font-size: 12px; font-weight: 700; color: #44403c; margin-bottom: 4px; }
+    .audio-box {
+      background: var(--em-50); border: 1px solid #a7f3d0;
+      border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .rec-dot { width: 9px; height: 9px; border-radius: 50%; background: #fff; display: inline-block; }
+    @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.3)} }
+    .rec-dot.live { animation: blink .9s infinite; }
+
+    /* KPI & Tables */
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .kpi { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+    .kpi p { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .kpi h3 { font-size: 24px; font-weight: 800; color: var(--em-800); margin-top: 2px; }
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; }
+    th { background: #f5f5f4; color: #44403c; padding: 9px 10px; font-weight: 700; white-space: nowrap; }
+    td { padding: 8px 10px; border-top: 1px solid #f5f5f4; vertical-align: middle; }
+    .bar-bg { height: 8px; background: #f5f5f4; border-radius: 99px; overflow: hidden; margin-top: 4px; }
+    .bar-fill { height: 100%; background: var(--em-600); border-radius: 99px; }
+
+    /* Bottom Nav Mobile */
+    .bot-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: rgba(255,255,255,.96); backdrop-filter: blur(8px);
+      border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    }
+    .m-tab {
+      background: none; border: 0; display: flex; flex-direction: column;
+      align-items: center; gap: 2px; font-size: 10px; font-weight: 600;
+      color: #78716c; padding: 4px; cursor: pointer;
+    }
+    .m-tab.active { color: var(--em-800); font-weight: 800; }
+
+    /* ===== MODALS ===== */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(28,25,23,.52); backdrop-filter: blur(3px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal {
+      background: #fff; border-radius: 18px; width: 100%; max-width: 400px;
+      padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,.22);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+
+    /* ===== GLOBAL LOADING OVERLAY (INFORMATIF & MENARIK) ===== */
+    .loader-bg {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(6, 78, 59, 0.38); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .loader-card {
+      background: #fff; border-radius: 20px; padding: 24px 26px; width: 100%; max-width: 310px;
+      text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,.25);
+      border: 1px solid #d1fae5;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .spinner-ring {
+      width: 52px; height: 52px; border-radius: 50%;
+      border: 4px solid #d1fae5; border-top-color: var(--pala-500);
+      border-right-color: var(--em-800);
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loader-title { font-size: 15px; font-weight: 800; color: var(--em-900); }
+    .loader-sub { font-size: 12px; color: var(--muted); }
+    .loader-bar {
+      width: 100%; height: 6px; background: #ecfdf5; border-radius: 99px; overflow: hidden; margin-top: 2px;
+    }
+    .loader-bar-inner {
+      width: 45%; height: 100%; background: linear-gradient(90deg, var(--em-600), var(--pala-500));
+      border-radius: 99px; animation: slide 1.15s ease-in-out infinite;
+    }
+    @keyframes slide { 0% { transform: translateX(-110%); } 100% { transform: translateX(240%); } }
+    .loader-time { font-size: 11px; font-family: monospace; color: #78716c; }
+
+    /* Toast */
+    #toasts {
+      position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%);
+      z-index: 90; display: flex; flex-direction: column; gap: 6px; pointer-events: none;
+    }
+    .toast {
+      padding: 9px 16px; border-radius: 12px; font-size: 12px; font-weight: 700;
+      color: #fff; background: #1c1917; box-shadow: 0 8px 20px rgba(0,0,0,.22);
+      transition: opacity .25s; pointer-events: auto;
+    }
+    .toast.ok { background: var(--em-800); }
+    .toast.err { background: var(--danger); }
+    .toast.warn { background: var(--pala-600); }
+
+    @media (min-width: 720px) {
+      .top-nav { display: block; }
+      .bot-nav { display: none; }
+      main { padding-bottom: 32px; }
+      .grid-entries { grid-template-columns: repeat(2, 1fr); }
+      .form-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+      .form-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+      #toasts { bottom: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="hdr-inner">
+      <div class="brand" id="brandSecretTap" style="cursor:pointer" title="Ketuk 5x untuk tampilkan/sembunyikan tombol Masuk">
+        <div class="brand-icon" id="hdrLogoBox" style="overflow:hidden">
+          <img id="hdrLogoImg" src="" alt="Logo" class="hidden" style="width:100%;height:100%;object-fit:cover" />
+          <svg id="hdrLogoSvg" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.04A8.97 8.97 0 0 0 6 3.75c-1.05 0-2.06.18-3 .51v14.25A8.99 8.99 0 0 1 6 18c2.3 0 4.41.87 6 2.29m0-14.25a8.97 8.97 0 0 1 6-2.29c1.05 0 2.06.18 3 .51v14.25A8.99 8.99 0 0 0 18 18a8.97 8.97 0 0 0-6 2.29m0-14.25v14.25"/></svg>
+        </div>
+        <div style="min-width:0">
+          <h1 id="hdrTitle">Kamus Bahasa Fakfak-Indonesia</h1>
+          <p id="hdrSubtitle">Lestarikan budaya Fakfak, kamus teks beserta audio</p>
+        </div>
+      </div>
+      <div class="hdr-actions">
+        <button id="btnTheme" class="pill-btn pill-sync" title="Ubah warna tema & tata letak">🎨</button>
+        <button id="btnSync" class="pill-btn pill-sync" title="Muat ulang data terbaru">
+          <span id="statusDot" class="dot"></span>
+          <span id="syncText">Segarkan</span>
+        </button>
+        <button id="btnAuth" class="pill-btn pill-auth hidden">Masuk</button>
+      </div>
+    </div>
+    <nav class="top-nav" id="topNavBar">
+      <div class="top-nav-inner">
+        <button class="nav-tab active" data-tab="kamus">Kamus</button>
+        <button class="nav-tab" data-tab="tambah">Rekam &amp; Tambah</button>
+        <button class="nav-tab" data-tab="kolektif">Input Kolektif</button>
+        <button class="nav-tab" data-tab="dashboard">Dashboard Admin</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== TAB 1: KAMUS ===== -->
+    <section id="view-kamus" class="stack">
+      <div class="card stack">
+        <div class="row-between">
+          <div class="seg">
+            <button class="dir-btn active" data-dir="all">Semua</button>
+            <button class="dir-btn" data-dir="ff-id">Fakfak → ID</button>
+            <button class="dir-btn" data-dir="id-ff">ID → Fakfak</button>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <button id="btnFav" class="btn btn-outline btn-sm">★ Favorit</button>
+            <select id="filterDialek" class="select" style="width:auto;padding:5px 8px;font-size:12px">
+              <option value="all">Semua Dialek</option>
+              <option value="Bahasa Iha">Bahasa Iha</option>
+              <option value="Mbaham">Mbaham</option>
+              <option value="Fakfak Umum">Fakfak Umum</option>
+              <option value="Fakfak Umum (KBBI)">Fakfak (KBBI)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <svg class="search-ico" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.2-5.2m0 0A7.5 7.5 0 1 0 5.2 5.2a7.5 7.5 0 0 0 10.6 10.6Z"/></svg>
+          <input id="searchInput" class="input" type="search" placeholder="Cari kata Fakfak, arti Indonesia, atau pelafalan..." />
+          <button id="btnClearSearch" class="search-clr hidden" type="button">&times;</button>
+        </div>
+
+        <div id="catChips" class="chips"></div>
+      </div>
+
+      <div id="devNoticeBanner" style="font-size:12px;line-height:1.45;background:var(--em-50);border:1px solid var(--line);border-left:4px solid var(--pala-500);border-radius:10px;padding:10px 12px;color:var(--ink)">
+        <b>Dalam Pengembangan:</b> Aplikasi ini masih terus dikembangkan. Siapa pun dapat berkontribusi menambahkan wawasan kata maupun pelafalan untuk melestarikan bahasa &amp; budaya Fakfak.
+      </div>
+
+      <div class="row-between" style="font-size:12px;color:var(--muted);padding:0 2px">
+        <span id="resultCount">Menyiapkan kamus...</span>
+        <span id="speedBadge"></span>
+      </div>
+
+      <div id="entriesList" class="grid-entries"></div>
+    </section>
+
+    <!-- ===== TAB 2: REKAM & TAMBAH ===== -->
+    <section id="view-tambah" class="hidden">
+      <div class="card stack" style="max-width:680px;margin:0 auto">
+        <div class="row-between">
+          <div>
+            <h2 id="formHeading" style="font-size:17px;font-weight:800">Tambah Kosakata Baru</h2>
+            <p style="font-size:12px;color:#57534e">Setiap proses simpan &amp; upload audio dilengkapi indikator loading informatif.</p>
+          </div>
+          <button id="btnResetForm" class="btn btn-outline btn-sm" type="button">Reset</button>
+        </div>
+
+        <form id="entryForm" class="stack">
+          <input type="hidden" id="entryId" />
+          <div class="form-grid cols-2">
+            <div>
+              <label class="label">Kata / Frasa Fakfak *</label>
+              <input id="fKata" class="input" required placeholder="Contoh: rereda pohi" />
+            </div>
+            <div>
+              <label class="label">Arti Bahasa Indonesia *</label>
+              <input id="fArti" class="input" required placeholder="Contoh: selamat pagi" />
+            </div>
+          </div>
+
+          <div class="form-grid cols-3">
+            <div>
+              <label class="label">Pelafalan / Fonetik</label>
+              <input id="fPelafalan" class="input" placeholder="re-re-da po-hi" />
+            </div>
+            <div>
+              <label class="label">Dialek</label>
+              <select id="fDialek" class="select">
+                <option value="Bahasa Iha">Bahasa Iha</option>
+                <option value="Mbaham">Mbaham</option>
+                <option value="Fakfak Umum">Fakfak Umum</option>
+                <option value="Fakfak Umum (KBBI)">Fakfak Umum (KBBI)</option>
+                <option value="Karas / Lainnya">Karas / Lainnya</option>
+              </select>
+            </div>
+            <div>
+              <label class="label">Kategori</label>
+              <select id="fKategori" class="select"></select>
+            </div>
+          </div>
+
+          <div class="form-grid cols-2">
+            <div>
+              <label class="label">Contoh Kalimat (Fakfak)</label>
+              <input id="fContohFF" class="input" placeholder="Opsional" />
+            </div>
+            <div>
+              <label class="label">Arti Contoh Kalimat (ID)</label>
+              <input id="fContohID" class="input" placeholder="Opsional" />
+            </div>
+          </div>
+
+          <div>
+            <label class="label">Sumber / Narasumber</label>
+            <input id="fSumber" class="input" placeholder="Mis. Tetua adat / KBBI / Referensi Bahasa Iha" />
+          </div>
+
+          <div class="audio-box">
+            <div class="row-between">
+              <div>
+                <div style="font-size:13px;font-weight:800;color:#064e3b">Audio Pelafalan (Google Drive)</div>
+                <div style="font-size:11px;color:#065f46">Rekam langsung dari mikrofon HP atau pilih file MP3/M4A/WAV (maks. 5 MB).</div>
+              </div>
+              <span id="recTimer" class="hidden" style="font-size:12px;font-weight:800;font-family:monospace;color:#dc2626">00:00</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" id="btnRecord" class="btn btn-danger btn-sm">
+                <span id="recDot" class="rec-dot"></span>
+                <span id="recBtnText">Rekam Suara</span>
+              </button>
+              <label class="btn btn-pala btn-sm" style="cursor:pointer" title="Buka aplikasi perekam suara HP">
+                🎙️ Rekam via HP
+                <input id="audioCaptureInput" type="file" accept="audio/*" capture class="hidden" />
+              </label>
+              <label class="btn btn-outline btn-sm" style="cursor:pointer">
+                Pilih File Audio
+                <input id="audioFileInput" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.webm" class="hidden" />
+              </label>
+              <button type="button" id="btnRemoveAudio" class="btn btn-outline btn-sm hidden" style="color:#dc2626;border-color:#fecaca">Hapus Audio</button>
+            </div>
+            <div id="micGasNotice" class="hidden" style="font-size:11px;color:#92400e;background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:8px">
+              <b>Info Mikrofon:</b> Di halaman web Google Apps Script, browser memblokir rekaman langsung di dalam bingkai (iframe) demi keamanan. Gunakan tombol <b>Rekam via HP</b> atau <b>Pilih File Audio</b> (MP3/M4A/WAV). Rekaman langsung tetap aktif penuh di versi <b>APK Android</b>.
+            </div>
+            <div id="audioPreviewWrap" class="hidden">
+              <audio id="audioPreview" controls style="width:100%;height:38px"></audio>
+              <div id="audioMeta" style="font-size:11px;color:#065f46;font-weight:600;margin-top:4px"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:8px">
+            <button type="submit" class="btn btn-primary" style="width:100%">Simpan Kosakata</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== TAB 3: INPUT KOLEKTIF ===== -->
+    <section id="view-kolektif" class="hidden">
+      <div class="card stack">
+        <div class="row-between">
+          <div>
+            <h2 style="font-size:17px;font-weight:800">Input Kolektif (CSV / Tempel Excel)</h2>
+            <p style="font-size:12px;color:#57534e">Masukkan puluhan hingga ratusan kata sekaligus dalam 1 proses cepat.</p>
+          </div>
+          <button id="btnTemplate" class="btn btn-pala btn-sm" type="button">Unduh Template CSV</button>
+        </div>
+
+        <div style="font-size:11px;background:#f5f5f4;border:1px solid var(--line);border-radius:10px;padding:10px;color:#57534e">
+          Urutan kolom (pisahkan dengan koma atau tab): <code style="color:#1c1917">kata_fakfak, arti_indonesia, pelafalan, dialek, kategori, contoh_fakfak, contoh_indonesia, sumber</code>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <label class="btn btn-outline btn-sm" style="cursor:pointer">
+            Pilih File CSV
+            <input id="csvInput" type="file" accept=".csv,.tsv,.txt" class="hidden" />
+          </label>
+          <select id="dupMode" class="select" style="width:auto;padding:6px 10px;font-size:12px">
+            <option value="skip">Jika duplikat: Lewati</option>
+            <option value="update">Jika duplikat: Perbarui</option>
+          </select>
+          <button id="btnParseBulk" class="btn btn-pala btn-sm" type="button">Pratinjau Data</button>
+        </div>
+
+        <textarea id="bulkText" class="textarea" rows="6" style="font-family:monospace;font-size:12px" placeholder="minmin, jeruk, min-min, Bahasa Iha, tumbuhan, , , Referensi Bahasa Iha&#10;wogah, sendok, wo-gah, Bahasa Iha, budaya, , , Referensi Bahasa Iha"></textarea>
+
+        <div id="bulkPreview" class="hidden stack">
+          <div class="row-between">
+            <span id="bulkSummary" style="font-size:12px;font-weight:700"></span>
+            <button id="btnCommitBulk" class="btn btn-primary btn-sm" type="button">Impor Semua Sekarang</button>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Kata Fakfak</th><th>Arti Indonesia</th><th>Dialek</th><th>Status</th></tr></thead>
+              <tbody id="bulkBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TAB 4: DASHBOARD ADMIN ===== -->
+    <section id="view-dashboard" class="hidden stack">
+      <div class="kpi-grid">
+        <div class="kpi"><p>Total Kosakata</p><h3 id="kpiTotal">0</h3></div>
+        <div class="kpi"><p>Ada Audio</p><h3 id="kpiAudio" style="color:var(--pala-600)">0</h3></div>
+        <div class="kpi"><p>Menunggu Verifikasi</p><h3 id="kpiPending" style="color:#d97706">0</h3></div>
+        <div class="kpi"><p>Status Koneksi</p><h3 id="kpiMode" style="font-size:15px;padding-top:6px">Lokal</h3></div>
+      </div>
+
+      <div class="form-grid cols-2">
+        <div class="card stack">
+          <h3 style="font-size:14px;font-weight:800">Distribusi Kategori</h3>
+          <div id="catBars" class="stack" style="gap:8px"></div>
+        </div>
+        <div class="card stack">
+          <h3 style="font-size:14px;font-weight:800">Sinkronisasi Offline APK &amp; Ekspor</h3>
+          <p id="connDesc" style="font-size:12px;color:var(--muted)">Data kata &amp; audio disimpan lokal di perangkat agar tetap berjalan saat offline.</p>
+          <div id="apkApiWrap">
+            <label class="label">URL Backend Web App (khusus versi APK / Web Mandiri)</label>
+            <input id="apkApiUrlInput" class="input" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="font-size:12px" />
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button id="btnSaveApiUrl" class="btn btn-pala btn-sm" type="button">Simpan URL</button>
+            <button id="btnDashSync" class="btn btn-primary btn-sm" type="button">Sinkron Kata &amp; Audio</button>
+            <button id="btnExportCsv" class="btn btn-outline btn-sm" type="button">Ekspor CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <div class="row-between">
+          <div>
+            <h3 style="font-size:14px;font-weight:800">Pengaturan Tampilan, Logo &amp; Link (Online &amp; Offline APK)</h3>
+            <p style="font-size:11px;color:#57534e">Perubahan logo, judul header, dan nama tab/link disimpan ke Spreadsheet dan di-cache lokal agar ikut tampil saat offline.</p>
+          </div>
+        </div>
+        <form id="brandingForm" class="stack">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <div id="brandPrevBox" style="width:52px;height:52px;border-radius:12px;background:var(--pala-500);display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid var(--line);flex-shrink:0">
+              <img id="brandPrevImg" src="" alt="Preview Logo" class="hidden" style="width:100%;height:100%;object-fit:cover" />
+              <span id="brandPrevFallback" style="color:#fff;font-size:20px">📖</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <label class="btn btn-outline btn-sm" style="cursor:pointer">
+                Upload Logo (PNG/JPG/WEBP)
+                <input id="logoFileInput" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button type="button" id="btnRemoveLogo" class="btn btn-outline btn-sm hidden" style="color:#dc2626">Hapus Logo</button>
+            </div>
+          </div>
+          <div class="form-grid cols-3">
+            <div>
+              <label class="label">Judul Header</label>
+              <input id="bTitle" class="input" placeholder="Kamus Bahasa Fakfak-Indonesia" />
+            </div>
+            <div>
+              <label class="label">Subjudul Header</label>
+              <input id="bSubtitle" class="input" placeholder="Lestarikan budaya Fakfak, kamus teks beserta audio" />
+            </div>
+            <div>
+              <label class="label">Nama Tab / Link</label>
+              <input id="bTabTitle" class="input" placeholder="Kamus Bahasa Fakfak-Indonesia" />
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end">
+            <button type="submit" class="btn btn-primary btn-sm">Simpan Pengaturan Tampilan</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card stack">
+        <div class="row-between">
+          <h3 style="font-size:14px;font-weight:800">Verifikasi &amp; Kelola Data Terbaru</h3>
+          <span id="roleNote" style="font-size:11px;color:#78716c"></span>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Kata Fakfak</th><th>Arti Indonesia</th><th>Audio</th><th>Status</th><th style="text-align:right">Aksi</th></tr></thead>
+            <tbody id="adminBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <div class="row-between">
+          <h3 style="font-size:14px;font-weight:800">Kelola Pengguna</h3>
+          <button id="btnAddUser" class="btn btn-primary btn-sm" type="button">+ Tambah User</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Username</th><th>Nama</th><th>Peran</th><th style="text-align:right">Aksi</th></tr></thead>
+            <tbody id="usersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="bot-nav" id="botNavBar">
+    <button class="m-tab active" data-tab="kamus"><span>📖</span><span>Kamus</span></button>
+    <button class="m-tab" data-tab="tambah"><span>🎙️</span><span>Rekam</span></button>
+    <button class="m-tab" data-tab="kolektif"><span>📥</span><span>Kolektif</span></button>
+    <button class="m-tab" data-tab="dashboard"><span>📊</span><span>Admin</span></button>
+  </nav>
+
+  <!-- MODAL LOGIN -->
+  <div id="loginModal" class="modal-bg hidden">
+    <div class="modal">
+      <div class="row-between">
+        <h3 style="font-size:16px;font-weight:800">Akun Pengelola</h3>
+        <button class="search-clr" style="position:static;transform:none" data-close="loginModal">&times;</button>
+      </div>
+      <div id="loggedPanel" class="hidden stack">
+        <div style="background:var(--em-50);border:1px solid #a7f3d0;border-radius:10px;padding:12px;font-size:13px">
+          <div id="sessName" style="font-weight:800;color:var(--em-900)"></div>
+          <div id="sessRole" style="color:var(--em-800);text-transform:capitalize;font-size:12px"></div>
+        </div>
+        <button id="btnLogout" class="btn btn-danger" type="button">Keluar Akun</button>
+      </div>
+      <form id="loginForm" class="stack">
+        <div><label class="label">Username</label><input id="loginUser" class="input" required placeholder="admin" /></div>
+        <div><label class="label">Password</label><input id="loginPass" class="input" type="password" required placeholder="••••••" /></div>
+        <p style="font-size:11px;color:#57534e;background:#f5f5f4;padding:8px;border-radius:8px">Default: <b>admin / admin123</b> atau <b>kontributor / kontri123</b></p>
+        <button class="btn btn-primary" type="submit">Masuk</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL -->
+  <div id="detailModal" class="modal-bg hidden">
+    <div class="modal">
+      <div class="row-between" style="align-items:flex-start">
+        <div>
+          <span id="detDialek" class="badge b-em"></span>
+          <span id="detKat" class="badge b-st"></span>
+          <h3 id="detKata" style="font-size:22px;font-weight:800;margin-top:4px"></h3>
+          <p id="detPhon" style="font-size:12px;font-style:italic;color:#78716c"></p>
+        </div>
+        <button class="search-clr" style="position:static;transform:none" data-close="detailModal">&times;</button>
+      </div>
+      <div style="border-top:1px solid var(--line);padding-top:10px">
+        <div style="font-size:11px;font-weight:700;color:#78716c">Arti Bahasa Indonesia</div>
+        <div id="detArti" style="font-size:17px;font-weight:800;color:var(--em-800)"></div>
+      </div>
+      <div id="detExWrap" style="background:#fafaf9;border:1px solid var(--line);border-radius:10px;padding:10px">
+        <div id="detExFF" style="font-size:13px;font-weight:700"></div>
+        <div id="detExID" style="font-size:12px;color:#57534e"></div>
+      </div>
+      <div id="detAudioWrap" class="hidden"><audio id="detAudio" controls style="width:100%;height:38px"></audio></div>
+      <p id="detSumber" style="font-size:11px;color:#a8a29e"></p>
+      <div class="row-between" style="border-top:1px solid var(--line);padding-top:10px">
+        <button id="btnCopyDet" class="btn btn-outline btn-sm" type="button">Salin Teks</button>
+        <button id="btnEditDet" class="btn btn-pala btn-sm hidden" type="button">Edit Kata</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL USER -->
+  <div id="userModal" class="modal-bg hidden">
+    <div class="modal">
+      <div class="row-between">
+        <h3 id="userModalTitle" style="font-size:16px;font-weight:800">Tambah Pengguna</h3>
+        <button class="search-clr" style="position:static;transform:none" data-close="userModal">&times;</button>
+      </div>
+      <form id="userForm" class="stack">
+        <input type="hidden" id="uOrigId" />
+        <div class="form-grid cols-2">
+          <div><label class="label">User ID</label><input id="uId" class="input" placeholder="Otomatis jika kosong" /></div>
+          <div><label class="label">Status</label><select id="uAktif" class="select"><option value="YA">Aktif</option><option value="TIDAK">Nonaktif</option></select></div>
+        </div>
+        <div><label class="label">Username *</label><input id="uUser" class="input" required /></div>
+        <div><label class="label">Nama Lengkap *</label><input id="uNama" class="input" required /></div>
+        <div><label class="label">Peran</label><select id="uRole" class="select"><option value="kontributor">Kontributor</option><option value="admin">Admin</option></select></div>
+        <div><label class="label">Password <span id="uPassHint" style="font-weight:400;color:#78716c">(wajib untuk user baru)</span></label><input id="uPass" class="input" type="password" placeholder="Kosongkan jika tidak diubah" /></div>
+        <button class="btn btn-primary" type="submit">Simpan Pengguna</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI -->
+  <div id="confirmModal" class="modal-bg hidden">
+    <div class="modal" style="max-width:320px">
+      <p id="confirmText" style="font-size:13px;font-weight:600"></p>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button id="confirmCancel" class="btn btn-outline btn-sm" type="button">Batal</button>
+        <button id="confirmOk" class="btn btn-danger btn-sm" type="button">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOBAL INFORMATIVE LOADING OVERLAY -->
+  <div id="loaderOverlay" class="loader-bg hidden" role="status" aria-live="polite">
+    <div class="loader-card">
+      <div class="spinner-ring"></div>
+      <div id="loaderTitle" class="loader-title">Memproses data...</div>
+      <div id="loaderSub" class="loader-sub">Mohon tunggu sebentar</div>
+      <div class="loader-bar"><div class="loader-bar-inner"></div></div>
+      <div id="loaderTimer" class="loader-time">0.0 dtk</div>
+    </div>
+  </div>
+
+  <!-- MODAL TEMA & TATA LETAK -->
+  <div id="themeModal" class="modal-bg hidden">
+    <div class="modal">
+      <div class="row-between">
+        <h3 style="font-size:16px;font-weight:800">Pilih Tema &amp; Tata Letak</h3>
+        <button class="search-clr" style="position:static;transform:none" data-close="themeModal">&times;</button>
+      </div>
+      <div>
+        <div class="label" style="margin-bottom:6px">Warna Tema</div>
+        <div class="swatch-grid" id="themeSwatches">
+          <button type="button" class="swatch-btn" data-set-theme="pala"><span class="swatch-dot" style="background:linear-gradient(135deg,#065f46,#d97706)"></span><span>Hijau Pala</span></button>
+          <button type="button" class="swatch-btn" data-set-theme="laut"><span class="swatch-dot" style="background:linear-gradient(135deg,#1d4ed8,#06b6d4)"></span><span>Biru Laut</span></button>
+          <button type="button" class="swatch-btn" data-set-theme="senja"><span class="swatch-dot" style="background:linear-gradient(135deg,#991b1b,#f97316)"></span><span>Senja Merah</span></button>
+          <button type="button" class="swatch-btn" data-set-theme="ungu"><span class="swatch-dot" style="background:linear-gradient(135deg,#5b21b6,#ec4899)"></span><span>Anggrek</span></button>
+          <button type="button" class="swatch-btn" data-set-theme="kopi"><span class="swatch-dot" style="background:linear-gradient(135deg,#44403c,#d97706)"></span><span>Kopi Klasik</span></button>
+          <button type="button" class="swatch-btn" data-set-theme="gelap"><span class="swatch-dot" style="background:linear-gradient(135deg,#0f172a,#10b981)"></span><span>Mode Gelap</span></button>
+        </div>
+      </div>
+      <div>
+        <div class="label" style="margin-bottom:6px">Tata Letak Daftar Kata</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px" id="layoutBtns">
+          <button type="button" class="swatch-btn" data-set-layout="grid"><span style="font-size:18px">▦</span><span>Kartu</span></button>
+          <button type="button" class="swatch-btn" data-set-layout="list"><span style="font-size:18px">☰</span><span>Ringkas</span></button>
+          <button type="button" class="swatch-btn" data-set-layout="large"><span style="font-size:18px">Aa</span><span>Teks Besar</span></button>
+        </div>
+      </div>
+      <p style="font-size:11px;color:var(--muted)">Pilihan otomatis tersimpan di HP/browser Anda (tetap aktif saat offline).</p>
+    </div>
+  </div>
+
+  <div id="toasts"></div>
+  <audio id="globalAudio" class="hidden"></audio>
+
+  <script>
+    // =====================================================
+    // DETEKSI MODE: GOOGLE APPS SCRIPT WEB vs PREVIEW LOKAL
+    // =====================================================
+    const IS_GAS = (typeof google !== 'undefined' && google.script && google.script.run);
+
+    const CATEGORIES = [
+      { kode: 'all', nama: 'Semua' },
+      { kode: 'salam', nama: 'Salam' },
+      { kode: 'sapaan', nama: 'Sapaan' },
+      { kode: 'kata_kerja', nama: 'Kata Kerja' },
+      { kode: 'kata_sifat', nama: 'Kata Sifat' },
+      { kode: 'tumbuhan', nama: 'Tumbuhan' },
+      { kode: 'hewan', nama: 'Hewan' },
+      { kode: 'budaya', nama: 'Budaya' },
+      { kode: 'tempat', nama: 'Tempat' },
+      { kode: 'ungkapan', nama: 'Ungkapan' }
+    ];
+
+    const SEED_ENTRIES = [
+      { id: 'KF-001', kata_fakfak: 'rereda pohi', arti_indonesia: 'selamat pagi', pelafalan: 're-re-da po-hi', dialek: 'Bahasa Iha', kategori: 'salam', contoh_fakfak: 'Rereda pohi, Nia.', contoh_indonesia: 'Selamat pagi, Bapak.', status_verifikasi: 'terverifikasi', sumber: 'Referensi Bahasa Iha', audio_url: '' },
+      { id: 'KF-002', kata_fakfak: 'wewengka pohi', arti_indonesia: 'selamat siang', pelafalan: 'we-weng-ka po-hi', dialek: 'Bahasa Iha', kategori: 'salam', contoh_fakfak: 'Wewengka pohi, No.', contoh_indonesia: 'Selamat siang, Mama.', status_verifikasi: 'terverifikasi', sumber: 'Referensi Bahasa Iha', audio_url: '' },
+      { id: 'KF-003', kata_fakfak: 'tomang', arti_indonesia: 'noken / tas tradisional khas Fakfak', pelafalan: 'to-mang', dialek: 'Fakfak Umum (KBBI)', kategori: 'budaya', contoh_fakfak: 'Mama bawa tomang ke pasar.', contoh_indonesia: 'Mama membawa noken ke pasar.', status_verifikasi: 'terverifikasi', sumber: 'KBBI / Fakfak', audio_url: '' },
+      { id: 'KF-004', kata_fakfak: 'mondou', arti_indonesia: 'sukun hutan', pelafalan: 'mon-dou', dialek: 'Fakfak Umum (KBBI)', kategori: 'tumbuhan', contoh_fakfak: '', contoh_indonesia: '', status_verifikasi: 'terverifikasi', sumber: 'KBBI / Fakfak', audio_url: '' },
+      { id: 'KF-005', kata_fakfak: 'hengki', arti_indonesia: 'pala', pelafalan: 'heng-ki', dialek: 'Bahasa Iha', kategori: 'tumbuhan', contoh_fakfak: '', contoh_indonesia: '', status_verifikasi: 'terverifikasi', sumber: 'Referensi Bahasa Iha', audio_url: '' },
+      { id: 'KF-006', kata_fakfak: 'wiri', arti_indonesia: 'rumah', pelafalan: 'wi-ri', dialek: 'Bahasa Iha', kategori: 'tempat', contoh_fakfak: 'On ma wiri wahangké.', contoh_indonesia: 'Saya mau pulang ke rumah.', status_verifikasi: 'terverifikasi', sumber: 'Referensi Bahasa Iha', audio_url: '' },
+      { id: 'KF-007', kata_fakfak: 'heir', arti_indonesia: 'ikan', pelafalan: 'heir', dialek: 'Fakfak Umum', kategori: 'hewan', contoh_fakfak: '', contoh_indonesia: '', status_verifikasi: 'terverifikasi', sumber: 'Wikikamus Bahasa Fakfak', audio_url: '' },
+      { id: 'KF-008', kata_fakfak: 'mbiar', arti_indonesia: 'anjing', pelafalan: 'mbi-ar', dialek: 'Fakfak Umum', kategori: 'hewan', contoh_fakfak: '', contoh_indonesia: '', status_verifikasi: 'terverifikasi', sumber: 'Wikikamus Bahasa Fakfak', audio_url: '' }
+    ];
+
+    const LOCAL_USERS = [
+      { id: 'USR-001', username: 'admin', nama: 'Administrator Kamus', role: 'admin', pass: 'admin123' },
+      { id: 'USR-002', username: 'kontributor', nama: 'Kontributor Bahasa', role: 'kontributor', pass: 'kontri123' }
+    ];
+
+    const state = {
+      entries: [], users: [], favorites: [], session: null,
+      dir: 'all', cat: 'all', dialek: 'all', favOnly: false, q: '',
+      pendingAudio: null, parsedBulk: [], mediaRecorder: null, recChunks: [], recTimer: null, recSec: 0,
+      branding: { app_title: 'Kamus Bahasa Fakfak-Indonesia', app_subtitle: 'Lestarikan budaya Fakfak, kamus teks beserta audio', tab_title: 'Kamus Bahasa Fakfak-Indonesia', logo_data: '', logo_url: '' },
+      pendingLogoNew: false,
+      loginRevealed: (typeof location !== 'undefined' && location.search.indexOf('admin=1') !== -1),
+      removeOldAudio: false,
+      audioCache: {},
+      theme: 'pala',
+      layout: 'grid'
+    };
+
+    const LS = 'kf_fast_v2_';
+    function lsGet(k, d) { try { const v = localStorage.getItem(LS + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+    function lsSet(k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch (e) {} }
+    function esc(s) { return String(s || '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+    function catName(k) { const f = CATEGORIES.find((c) => c.kode === k); return f ? f.nama : k; }
+    function $(id) { return document.getElementById(id); }
+
+    // =====================================================
+    // LOADING OVERLAY INFORMATIF (WAJIB DI SETIAP PROSES)
+    // =====================================================
+    let loaderInterval = null;
+    let loaderStart = 0;
+    function showLoader(title, sub) {
+      $('loaderTitle').textContent = title || 'Memproses data...';
+      $('loaderSub').textContent = sub || 'Mohon tunggu sebentar';
+      $('loaderTimer').textContent = '0.0 dtk';
+      $('loaderOverlay').classList.remove('hidden');
+      loaderStart = performance.now();
+      clearInterval(loaderInterval);
+      loaderInterval = setInterval(() => {
+        const s = ((performance.now() - loaderStart) / 1000).toFixed(1);
+        $('loaderTimer').textContent = s + ' dtk';
+      }, 100);
+    }
+    function hideLoader() {
+      clearInterval(loaderInterval);
+      $('loaderOverlay').classList.add('hidden');
+    }
+
+    function toast(msg, type) {
+      const wrap = $('toasts');
+      const existing = Array.from(wrap.children).find((c) => c.textContent === msg);
+      if (existing) return;
+      if (wrap.children.length >= 2) wrap.removeChild(wrap.firstChild);
+      const el = document.createElement('div');
+      el.className = 'toast ' + (type || '');
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 260); }, 3000);
+    }
+
+    let confirmCb = null;
+    function askConfirm(text) {
+      $('confirmText').textContent = text;
+      $('confirmModal').classList.remove('hidden');
+      return new Promise((res) => { confirmCb = res; });
+    }
+    $('confirmCancel').onclick = () => { $('confirmModal').classList.add('hidden'); if (confirmCb) confirmCb(false); };
+    $('confirmOk').onclick = () => { $('confirmModal').classList.add('hidden'); if (confirmCb) confirmCb(true); };
+
+    // IndexedDB offline untuk APK / Browser (simpan semua kata + file audio)
+    let idb = null;
+    function openIDB() {
+      return new Promise((resolve) => {
+        try {
+          if (!window.indexedDB) return resolve(null);
+          const req = indexedDB.open('KamusOvokDB', 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains('audio')) db.createObjectStore('audio', { keyPath: 'id' });
+          };
+          req.onsuccess = (e) => { idb = e.target.result; resolve(idb); };
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+    }
+    function idbPutAudio(id, dataUrl) {
+      if (!idb || !id || !dataUrl) return Promise.resolve();
+      return new Promise((resolve) => {
+        try {
+          const tx = idb.transaction('audio', 'readwrite');
+          tx.objectStore('audio').put({ id, dataUrl });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch (e) { resolve(); }
+      });
+    }
+    function idbGetAudio(id) {
+      if (!idb || !id) return Promise.resolve(null);
+      return new Promise((resolve) => {
+        try {
+          const tx = idb.transaction('audio', 'readonly');
+          const req = tx.objectStore('audio').get(id);
+          req.onsuccess = () => resolve(req.result ? req.result.dataUrl : null);
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+    }
+    function idbDeleteAudio(id) {
+      if (!idb || !id) return Promise.resolve();
+      return new Promise((resolve) => {
+        try {
+          const tx = idb.transaction('audio', 'readwrite');
+          tx.objectStore('audio').delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch (e) { resolve(); }
+      });
+    }
+
+    function getRemoteApiUrl() {
+      return (lsGet('apiUrl', '') || '').trim();
+    }
+
+    // Panggilan backend: otomatis pakai google.script.run (Web GAS) atau fetch POST (APK Android)
+    function gasCall(action, payload, loadTitle, loadSub, silent) {
+      return new Promise((resolve) => {
+        if (!silent) showLoader(loadTitle, loadSub);
+        const done = (res) => { if (!silent) hideLoader(); resolve(res); };
+
+        if (IS_GAS) {
+          google.script.run
+            .withSuccessHandler(done)
+            .withFailureHandler((err) => done({ ok: false, error: err && err.message ? err.message : String(err) }))
+            .apiCall(action, payload || {});
+          return;
+        }
+
+        const apiUrl = getRemoteApiUrl();
+        if (apiUrl && navigator.onLine) {
+          fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(Object.assign({ action: action }, payload || {}))
+          })
+            .then((r) => r.json())
+            .then(done)
+            .catch((err) => done({ ok: false, error: 'Gagal koneksi ke server: ' + (err.message || err) }));
+          return;
+        }
+
+        setTimeout(() => done({ ok: false, localMode: true }), 180);
+      });
+    }
+
+    // =====================================================
+    // NAVIGASI & RENDER
+    // =====================================================
+    function switchTab(t) {
+      ['kamus', 'tambah', 'kolektif', 'dashboard'].forEach((k) => $('view-' + k).classList.toggle('hidden', k !== t));
+      document.querySelectorAll('.nav-tab,.m-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === t));
+      if (t === 'dashboard') renderDashboard();
+      if (t === 'kamus') renderEntries();
+    }
+    document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => $(b.dataset.close).classList.add('hidden')));
+
+    function renderChips() {
+      $('catChips').innerHTML = CATEGORIES.map((c) => `<button class="chip ${state.cat === c.kode ? 'active' : ''}" data-c="${c.kode}">${esc(c.nama)}</button>`).join('');
+      $('catChips').querySelectorAll('.chip').forEach((b) => b.onclick = () => { state.cat = b.dataset.c; renderChips(); renderEntries(); });
+      if ($('fKategori').options.length === 0) {
+        $('fKategori').innerHTML = CATEGORIES.filter((c) => c.kode !== 'all').map((c) => `<option value="${c.kode}">${esc(c.nama)}</option>`).join('');
+      }
+    }
+
+    function filtered() {
+      const q = state.q.trim().toLowerCase();
+      return state.entries.filter((e) => {
+        if (e.dihapus) return false;
+        if (state.cat !== 'all' && e.kategori !== state.cat) return false;
+        if (state.dialek !== 'all' && e.dialek !== state.dialek) return false;
+        if (state.favOnly && !state.favorites.includes(e.id)) return false;
+        if (!q) return true;
+        if (state.dir === 'ff-id') return (e.kata_fakfak + ' ' + (e.pelafalan || '')).toLowerCase().includes(q);
+        if (state.dir === 'id-ff') return (e.arti_indonesia || '').toLowerCase().includes(q);
+        return (e.kata_fakfak + ' ' + e.arti_indonesia + ' ' + (e.pelafalan || '')).toLowerCase().includes(q);
+      });
+    }
+
+    function renderEntries() {
+      const list = filtered();
+      $('resultCount').textContent = `Menampilkan ${list.length} kosakata`;
+      if (list.length === 0) {
+        $('entriesList').innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;color:#78716c;padding:28px">Kosakata tidak ditemukan. Coba kata kunci lain.</div>';
+        return;
+      }
+      const canEdit = state.session && state.session.user;
+      $('entriesList').innerHTML = list.map((e) => {
+        const fav = state.favorites.includes(e.id);
+        const hasAudio = Boolean(e.audio_url || e.audio_file_id || e.audio_base64);
+        const primary = state.dir === 'id-ff' ? e.arti_indonesia : e.kata_fakfak;
+        const secondary = state.dir === 'id-ff' ? e.kata_fakfak : e.arti_indonesia;
+        return `<article class="entry-card">
+          <div class="entry-top">
+            <div class="entry-main" data-detail="${esc(e.id)}">
+              <div>
+                <span class="badge b-em">${esc(catName(e.kategori))}</span>
+                <span class="badge b-st">${esc(e.dialek)}</span>
+                ${e.status_verifikasi === 'menunggu' ? '<span class="badge b-warn">Menunggu</span>' : ''}
+              </div>
+              <div class="entry-word">${esc(primary)}</div>
+              ${state.dir !== 'id-ff' && e.pelafalan ? `<div class="entry-phon">/${esc(e.pelafalan)}/</div>` : ''}
+              <div class="entry-mean">${esc(secondary)}</div>
+            </div>
+            <div style="display:flex;gap:5px">
+              <button class="ico-btn ${hasAudio ? 'has-audio' : ''}" data-play="${esc(e.id)}" title="${hasAudio ? 'Putar Audio' : 'Belum ada audio'}">🔊</button>
+              <button class="ico-btn ${fav ? 'fav' : ''}" data-fav="${esc(e.id)}" title="Favorit">${fav ? '★' : '☆'}</button>
+            </div>
+          </div>
+          ${canEdit ? `<div style="border-top:1px solid #f5f5f4;padding-top:6px;display:flex;justify-content:flex-end;gap:10px">
+            <button class="btn btn-outline btn-sm" data-edit="${esc(e.id)}">Edit</button>
+            ${state.session.user.role === 'admin' ? `<button class="btn btn-outline btn-sm" style="color:#dc2626" data-del="${esc(e.id)}">Hapus</button>` : ''}
+          </div>` : ''}
+        </article>`;
+      }).join('');
+
+      document.querySelectorAll('[data-detail]').forEach((el) => el.onclick = () => openDetail(el.dataset.detail));
+      document.querySelectorAll('[data-fav]').forEach((el) => el.onclick = () => {
+        const id = el.dataset.fav;
+        const i = state.favorites.indexOf(id);
+        if (i === -1) state.favorites.push(id); else state.favorites.splice(i, 1);
+        lsSet('fav', state.favorites);
+        renderEntries();
+      });
+      document.querySelectorAll('[data-play]').forEach((el) => el.onclick = () => playWordAudio(el.dataset.play));
+      document.querySelectorAll('[data-edit]').forEach((el) => el.onclick = () => loadEdit(el.dataset.edit));
+      document.querySelectorAll('[data-del]').forEach((el) => el.onclick = () => handleDeleteEntry(el.dataset.del));
+    }
+
+    async function resolveAudioDataUrl(e) {
+      if (!e) return '';
+      if (e.audio_base64) return e.audio_base64;
+      const fid = e.audio_file_id || '';
+      if (fid && state.audioCache[fid]) return state.audioCache[fid];
+      if (fid) {
+        const offline = await idbGetAudio(fid);
+        if (offline) {
+          state.audioCache[fid] = offline;
+          return offline;
+        }
+      }
+      if (fid && (IS_GAS || (getRemoteApiUrl() && navigator.onLine))) {
+        const res = await gasCall('getAudioData', { fileId: fid }, 'Memuat audio...', 'Mengunduh rekaman: ' + (e.audio_nama || e.kata_fakfak));
+        if (res && res.ok && res.dataUrl) {
+          state.audioCache[fid] = res.dataUrl;
+          await idbPutAudio(fid, res.dataUrl);
+          return res.dataUrl;
+        }
+      }
+      return e.audio_url || '';
+    }
+
+    async function playWordAudio(id) {
+      const e = state.entries.find((x) => x.id === id);
+      if (!e || (!e.audio_url && !e.audio_file_id && !e.audio_base64)) {
+        return toast('Audio belum direkam untuk kata ini.', 'warn');
+      }
+      const src = await resolveAudioDataUrl(e);
+      if (!src) return toast('File audio tidak ditemukan di Drive.', 'err');
+      const p = $('globalAudio');
+      p.src = src;
+      p.play()
+        .then(() => toast('Memutar: ' + e.kata_fakfak, 'ok'))
+        .catch(() => toast('Audio tidak dapat diputar di perangkat ini.', 'err'));
+    }
+
+    async function openDetail(id) {
+      const e = state.entries.find((x) => x.id === id);
+      if (!e) return;
+      $('detDialek').textContent = e.dialek;
+      $('detKat').textContent = catName(e.kategori);
+      $('detKata').textContent = e.kata_fakfak;
+      $('detPhon').textContent = e.pelafalan ? '/' + e.pelafalan + '/' : '';
+      $('detArti').textContent = e.arti_indonesia;
+      $('detSumber').textContent = e.sumber ? 'Sumber: ' + e.sumber : '';
+      $('detExWrap').classList.toggle('hidden', !e.contoh_fakfak && !e.contoh_indonesia);
+      $('detExFF').textContent = e.contoh_fakfak || '';
+      $('detExID').textContent = e.contoh_indonesia || '';
+      const src = (e.audio_file_id && state.audioCache[e.audio_file_id]) || e.audio_base64 || (e.audio_file_id ? await resolveAudioDataUrl(e) : (e.audio_url || ''));
+      $('detAudioWrap').classList.toggle('hidden', !src);
+      if (src) $('detAudio').src = src;
+      $('btnCopyDet').onclick = () => {
+        const txt = `${e.kata_fakfak} = ${e.arti_indonesia}`;
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => toast('Disalin!', 'ok'));
+        else toast(txt, 'ok');
+      };
+      const canEdit = Boolean(state.session && state.session.user);
+      $('btnEditDet').classList.toggle('hidden', !canEdit);
+      $('btnEditDet').onclick = () => { $('detailModal').classList.add('hidden'); loadEdit(e.id); };
+      $('detailModal').classList.remove('hidden');
+    }
+
+    // Filter events
+    $('searchInput').oninput = (ev) => { state.q = ev.target.value; $('btnClearSearch').classList.toggle('hidden', !state.q); renderEntries(); };
+    $('btnClearSearch').onclick = () => { $('searchInput').value = ''; state.q = ''; $('btnClearSearch').classList.add('hidden'); renderEntries(); };
+    document.querySelectorAll('.dir-btn').forEach((b) => b.onclick = () => {
+      state.dir = b.dataset.dir;
+      document.querySelectorAll('.dir-btn').forEach((x) => x.classList.toggle('active', x.dataset.dir === state.dir));
+      renderEntries();
+    });
+    $('filterDialek').onchange = (ev) => { state.dialek = ev.target.value; renderEntries(); };
+    $('btnFav').onclick = () => { state.favOnly = !state.favOnly; $('btnFav').style.background = state.favOnly ? '#fffbeb' : '#fff'; renderEntries(); };
+
+    // =====================================================
+    // AUTH (LOGIN / LOGOUT)
+    // =====================================================
+    function updateAuthUI() {
+      const s = state.session;
+      const loggedIn = Boolean(s && s.user);
+      const isAdmin = loggedIn && s.user.role === 'admin';
+      const showAuthBtn = loggedIn || state.loginRevealed;
+
+      $('btnAuth').classList.toggle('hidden', !showAuthBtn);
+      $('btnAuth').textContent = loggedIn ? (isAdmin ? 'Admin' : 'Kontri') : 'Masuk';
+      $('loggedPanel').classList.toggle('hidden', !loggedIn);
+      $('loginForm').classList.toggle('hidden', loggedIn);
+      if (loggedIn) {
+        $('sessName').textContent = s.user.nama;
+        $('sessRole').textContent = 'Peran: ' + s.user.role;
+      }
+
+      // Sembunyikan tab pengelola agar pengguna umum fokus memakai kamus
+      $('topNavBar').classList.toggle('hidden', !loggedIn);
+      $('botNavBar').classList.toggle('hidden', !loggedIn);
+      document.querySelectorAll('[data-tab="dashboard"]').forEach((el) => {
+        el.classList.toggle('hidden', !isAdmin);
+      });
+      if (!loggedIn) {
+        switchTab('kamus');
+      }
+    }
+
+    // Ketuk Logo/Judul Header 5x untuk memunculkan tombol Masuk (Admin / Kontributor)
+    let tapCount = 0, tapResetTimer = null;
+    $('brandSecretTap').addEventListener('click', () => {
+      if (state.session && state.session.user) return;
+      tapCount++;
+      clearTimeout(tapResetTimer);
+      tapResetTimer = setTimeout(() => { tapCount = 0; }, 2800);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        state.loginRevealed = !state.loginRevealed;
+        updateAuthUI();
+        toast(state.loginRevealed ? 'Tombol Masuk ditampilkan.' : 'Tombol Masuk disembunyikan.', 'ok');
+      }
+    });
+    $('btnAuth').onclick = () => { updateAuthUI(); $('loginModal').classList.remove('hidden'); };
+    $('btnLogout').onclick = () => {
+      state.session = null; lsSet('session', null); updateAuthUI();
+      $('loginModal').classList.add('hidden'); renderEntries(); toast('Berhasil keluar', 'ok');
+    };
+    $('loginForm').onsubmit = async (ev) => {
+      ev.preventDefault();
+      const username = $('loginUser').value.trim().toLowerCase();
+      const password = $('loginPass').value;
+      const res = await gasCall('login', { username, password }, 'Memverifikasi akun...', 'Mengecek username & password Anda');
+      if (res.localMode) {
+        const f = state.users.find((u) => u.username === username && u.pass === password);
+        if (!f) return toast('Username atau password salah', 'err');
+        state.session = { token: 'LOCAL-' + Date.now(), user: { userId: f.id, username: f.username, nama: f.nama, role: f.role } };
+      } else if (res.ok) {
+        state.session = { token: res.token, user: res.user };
+      } else {
+        return toast(res.error || 'Login gagal', 'err');
+      }
+      lsSet('session', state.session);
+      updateAuthUI();
+      $('loginModal').classList.add('hidden');
+      renderEntries();
+      toast('Selamat datang, ' + state.session.user.nama, 'ok');
+    };
+
+    // =====================================================
+    // TAMBAH / EDIT / HAPUS / REKAM AUDIO
+    // =====================================================
+    function clearAudio(markDeleteOld) {
+      state.pendingAudio = null;
+      if (markDeleteOld) state.removeOldAudio = true;
+      $('audioPreviewWrap').classList.add('hidden');
+      $('btnRemoveAudio').classList.add('hidden');
+      $('audioPreview').removeAttribute('src');
+      $('audioMeta').textContent = '';
+      $('audioFileInput').value = '';
+      $('audioCaptureInput').value = '';
+    }
+    function formatKB(dataUrl) {
+      const b64 = String(dataUrl || '').split(',')[1] || '';
+      const bytes = Math.round((b64.length * 3) / 4);
+      return bytes >= 1024 * 1024 ? (bytes / (1024 * 1024)).toFixed(2) + ' MB' : Math.max(1, Math.round(bytes / 1024)) + ' KB';
+    }
+    function setAudioPreview(dataUrl, fileName, mimeType) {
+      state.pendingAudio = { dataUrl, fileName, mimeType };
+      $('audioPreview').src = dataUrl;
+      $('audioMeta').textContent = `Audio siap disimpan: ${fileName} • Ukuran ringan: ${formatKB(dataUrl)}`;
+      $('audioPreviewWrap').classList.remove('hidden');
+      $('btnRemoveAudio').classList.remove('hidden');
+    }
+    $('btnRemoveAudio').onclick = () => {
+      clearAudio(true);
+      toast('Audio ditandai untuk dihapus. Tekan Simpan Kosakata untuk menerapkan.', 'warn');
+    };
+    function handleAudioSelection(f) {
+      if (!f) return;
+      if (f.size > 5 * 1024 * 1024) return toast('Ukuran audio maksimal 5 MB.', 'err');
+      showLoader('Membaca file audio...', f.name);
+      const r = new FileReader();
+      r.onload = () => { hideLoader(); setAudioPreview(r.result, f.name || ('rekaman_' + Date.now() + '.m4a'), f.type || 'audio/mpeg'); toast('Audio siap diunggah!', 'ok'); };
+      r.onerror = () => { hideLoader(); toast('Gagal membaca file audio.', 'err'); };
+      r.readAsDataURL(f);
+    }
+    $('audioFileInput').onchange = (ev) => handleAudioSelection(ev.target.files[0]);
+    $('audioCaptureInput').onchange = (ev) => handleAudioSelection(ev.target.files[0]);
+    $('btnRecord').onclick = async () => {
+      if (state.mediaRecorder && state.mediaRecorder.state === 'recording') {
+        state.mediaRecorder.stop();
+        clearInterval(state.recTimer);
+        $('recDot').classList.remove('live');
+        $('recBtnText').textContent = 'Rekam Ulang';
+        $('recTimer').classList.add('hidden');
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return toast('Mikrofon tidak didukung. Gunakan tombol Pilih File Audio.', 'warn');
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            channelCount: 1,
+            sampleRate: 16000,
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true
+          }
+        });
+        const preferredMime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4']
+          .find((m) => typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m));
+        const mrOpts = { audioBitsPerSecond: 32000 }; // 32 kbps = suara jernih, ukuran super kecil (~4 KB/detik)
+        if (preferredMime) mrOpts.mimeType = preferredMime;
+        const mr = new MediaRecorder(stream, mrOpts);
+        state.mediaRecorder = mr; state.recChunks = [];
+        mr.ondataavailable = (ev) => { if (ev.data.size > 0) state.recChunks.push(ev.data); };
+        mr.onstop = () => {
+          stream.getTracks().forEach((t) => t.stop());
+          const blob = new Blob(state.recChunks, { type: mr.mimeType || 'audio/webm' });
+          const r = new FileReader();
+          const slug = ($('fKata').value || 'rekaman').toLowerCase().replace(/[^a-z0-9]+/g, '_');
+          r.onload = () => setAudioPreview(r.result, `${slug}_${Date.now()}.webm`, blob.type);
+          r.readAsDataURL(blob);
+          toast('Rekaman selesai! Tekan Simpan Kosakata.', 'ok');
+        };
+        mr.start(); state.recSec = 0;
+        $('recDot').classList.add('live'); $('recBtnText').textContent = 'Berhenti';
+        $('recTimer').textContent = '00:00'; $('recTimer').classList.remove('hidden');
+        state.recTimer = setInterval(() => {
+          state.recSec++;
+          $('recTimer').textContent = String(Math.floor(state.recSec/60)).padStart(2,'0') + ':' + String(state.recSec%60).padStart(2,'0');
+        }, 1000);
+      } catch (e) {
+        $('micGasNotice').classList.remove('hidden');
+        toast('Rekaman langsung diblokir oleh izin browser/iframe GAS. Gunakan tombol Rekam via HP.', 'warn');
+      }
+    };
+
+    function resetForm() {
+      $('entryForm').reset(); $('entryId').value = '';
+      $('formHeading').textContent = 'Tambah Kosakata Baru'; state.removeOldAudio = false; clearAudio(false);
+    }
+    $('btnResetForm').onclick = resetForm;
+
+    function loadEdit(id) {
+      const e = state.entries.find((x) => x.id === id);
+      if (!e) return;
+      $('entryId').value = e.id;
+      $('fKata').value = e.kata_fakfak;
+      $('fArti').value = e.arti_indonesia;
+      $('fPelafalan').value = e.pelafalan || '';
+      $('fDialek').value = e.dialek || 'Bahasa Iha';
+      $('fKategori').value = e.kategori || 'ungkapan';
+      $('fContohFF').value = e.contoh_fakfak || '';
+      $('fContohID').value = e.contoh_indonesia || '';
+      $('fSumber').value = e.sumber || '';
+      $('formHeading').textContent = 'Edit Kosakata: ' + e.kata_fakfak;
+      clearAudio(false);
+      state.removeOldAudio = false;
+      if (e.audio_file_id || e.audio_url || e.audio_base64) {
+        $('audioMeta').textContent = 'Audio tersimpan saat ini: ' + (e.audio_nama || e.kata_fakfak) + ' (unggah/rekam baru akan mengganti & menghapus audio lama)';
+        $('audioPreviewWrap').classList.remove('hidden');
+        $('btnRemoveAudio').classList.remove('hidden');
+        if (e.audio_base64 || (e.audio_file_id && state.audioCache[e.audio_file_id])) {
+          $('audioPreview').src = e.audio_base64 || state.audioCache[e.audio_file_id];
+        }
+      }
+      switchTab('tambah');
+    }
+
+    $('entryForm').onsubmit = async (ev) => {
+      ev.preventDefault();
+      if (!state.session) { $('loginModal').classList.remove('hidden'); return toast('Silakan masuk terlebih dahulu.', 'warn'); }
+      const id = $('entryId').value;
+      const isEdit = Boolean(id);
+      const entry = {
+        id: id || ('OFF-' + Date.now()),
+        kata_fakfak: $('fKata').value.trim(),
+        arti_indonesia: $('fArti').value.trim(),
+        pelafalan: $('fPelafalan').value.trim(),
+        dialek: $('fDialek').value,
+        kategori: $('fKategori').value,
+        contoh_fakfak: $('fContohFF').value.trim(),
+        contoh_indonesia: $('fContohID').value.trim(),
+        sumber: $('fSumber').value.trim() || state.session.user.nama,
+        status_verifikasi: state.session.user.role === 'admin' ? 'terverifikasi' : 'menunggu'
+      };
+      if (state.removeOldAudio && !state.pendingAudio) {
+        entry.remove_audio = true;
+      }
+      if (state.pendingAudio) {
+        const wordSlug = entry.kata_fakfak.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'audio';
+        const origExt = (state.pendingAudio.fileName || '').split('.').pop().toLowerCase();
+        const ext = ['mp3','m4a','wav','ogg','webm','aac'].includes(origExt) ? origExt : 'webm';
+        entry.audio_base64 = state.pendingAudio.dataUrl;
+        entry.audio_mime = state.pendingAudio.mimeType;
+        entry.audio_nama = wordSlug + '.' + ext;
+      }
+
+      const subMsg = state.pendingAudio ? 'Mengunggah audio ke Google Drive & menyimpan ke Spreadsheet...' : 'Menyimpan kosakata & audio...';
+      const res = await gasCall('saveEntry', { token: state.session.token, entry }, isEdit ? 'Menyimpan perubahan...' : 'Menambahkan kosakata...', subMsg);
+
+      if (res.localMode) {
+        if (isEdit) {
+          const i = state.entries.findIndex((x) => x.id === id);
+          if (i !== -1) state.entries[i] = { ...state.entries[i], ...entry };
+        } else {
+          state.entries.unshift({ ...entry, id: 'KF-' + Date.now().toString(36).toUpperCase() });
+        }
+      } else if (res.ok && res.entry) {
+        if (isEdit) {
+          const i = state.entries.findIndex((x) => x.id === id);
+          if (i !== -1) state.entries[i] = res.entry; else state.entries.unshift(res.entry);
+        } else {
+          state.entries.unshift(res.entry);
+        }
+      } else {
+        return toast(res.error || 'Gagal menyimpan data.', 'err');
+      }
+
+      if (id && state.entries) {
+        const prevOld = state.entries.find((x) => x.id === id);
+        if (prevOld && prevOld.audio_file_id) delete state.audioCache[prevOld.audio_file_id];
+      }
+      state.removeOldAudio = false;
+      lsSet('entries', state.entries);
+      resetForm();
+      renderEntries();
+      switchTab('kamus');
+      toast(isEdit ? 'Perubahan berhasil disimpan!' : 'Kosakata baru berhasil ditambahkan!', 'ok');
+    };
+
+    async function handleDeleteEntry(id) {
+      const ok = await askConfirm('Yakin ingin menghapus kosakata ini dari database?');
+      if (!ok) return;
+      const res = await gasCall('deleteEntry', { token: state.session.token, id }, 'Menghapus kosakata...', 'Menyimpan pembaruan kamus');
+      if (!res.localMode && !res.ok) return toast(res.error || 'Gagal menghapus.', 'err');
+      state.entries = state.entries.filter((x) => x.id !== id);
+      lsSet('entries', state.entries);
+      renderEntries();
+      renderDashboard();
+      toast('Kosakata berhasil dihapus.', 'ok');
+    }
+
+    // =====================================================
+    // INPUT KOLEKTIF
+    // =====================================================
+    $('btnTemplate').onclick = () => {
+      const csv = 'kata_fakfak,arti_indonesia,pelafalan,dialek,kategori,contoh_fakfak,contoh_indonesia,sumber\nminmin,jeruk,min-min,Bahasa Iha,tumbuhan,,,Referensi Bahasa Iha\nwogah,sendok,wo-gah,Bahasa Iha,budaya,,,Referensi Bahasa Iha\n';
+      const b = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'template_kamus_fakfak.csv'; a.click();
+    };
+    $('csvInput').onchange = (ev) => {
+      const f = ev.target.files[0]; if (!f) return;
+      showLoader('Membaca file CSV...', f.name);
+      const r = new FileReader();
+      r.onload = () => { hideLoader(); $('bulkText').value = r.result; parseBulk(); };
+      r.readAsText(f);
+    };
+    function parseBulk() {
+      const raw = $('bulkText').value.trim();
+      if (!raw) return toast('Masukkan data terlebih dahulu.', 'warn');
+      const lines = raw.split(/\r?\n/).filter((l) => l.trim());
+      const mode = $('dupMode').value;
+      const set = new Set(state.entries.map((e) => (e.kata_fakfak + '||' + e.dialek).toLowerCase()));
+      const out = [];
+      lines.forEach((l, i) => {
+        const sep = l.includes('\t') ? '\t' : ',';
+        const c = l.split(sep).map((x) => x.trim().replace(/^"|"$/g, ''));
+        if (i === 0 && c[0].toLowerCase().includes('kata_fakfak')) return;
+        if (!c[0] || !c[1]) return;
+        const dialek = c[3] || 'Bahasa Iha';
+        const dup = set.has((c[0] + '||' + dialek).toLowerCase());
+        out.push({ kata_fakfak: c[0], arti_indonesia: c[1], pelafalan: c[2] || '', dialek, kategori: c[4] || 'ungkapan', contoh_fakfak: c[5] || '', contoh_indonesia: c[6] || '', sumber: c[7] || 'Input Kolektif', status: dup ? (mode === 'update' ? 'Perbarui' : 'Lewati') : 'Baru' });
+      });
+      state.parsedBulk = out;
+      $('bulkBody').innerHTML = out.map((p) => `<tr><td><b>${esc(p.kata_fakfak)}</b></td><td>${esc(p.arti_indonesia)}</td><td>${esc(p.dialek)}</td><td><span class="badge ${p.status==='Baru'?'b-em':'b-warn'}">${p.status}</span></td></tr>`).join('');
+      $('bulkSummary').textContent = `${out.length} baris siap diproses (${out.filter((x) => x.status === 'Baru').length} baru).`;
+      $('bulkPreview').classList.remove('hidden');
+    }
+    $('btnParseBulk').onclick = parseBulk;
+    $('btnCommitBulk').onclick = async () => {
+      if (!state.session) { $('loginModal').classList.remove('hidden'); return toast('Silakan masuk dulu.', 'warn'); }
+      if (state.parsedBulk.length === 0) return;
+      const dupMode = $('dupMode').value;
+      const res = await gasCall('bulkImport', { token: state.session.token, entries: state.parsedBulk, duplicateMode: dupMode }, 'Mengimpor data kolektif...', `Memproses ${state.parsedBulk.length} baris ke Spreadsheet`);
+      if (res.localMode) {
+        state.parsedBulk.forEach((p, idx) => {
+          if (p.status === 'Lewati') return;
+          state.entries.unshift({ ...p, id: 'KF-BLK-' + Date.now() + '-' + idx, status_verifikasi: state.session.user.role === 'admin' ? 'terverifikasi' : 'menunggu' });
+        });
+        toast('Impor lokal selesai!', 'ok');
+      } else if (res.ok) {
+        toast(`Impor selesai: ${res.created} baru, ${res.updated} diperbarui, ${res.skipped} dilewati.`, 'ok');
+        await loadFromServer(true);
+      } else {
+        return toast(res.error || 'Impor gagal.', 'err');
+      }
+      lsSet('entries', state.entries);
+      state.parsedBulk = []; $('bulkText').value = ''; $('bulkPreview').classList.add('hidden');
+      renderEntries(); switchTab('kamus');
+    };
+
+    // =====================================================
+    // DASHBOARD ADMIN
+    // =====================================================
+    function applyBranding(b) {
+      if (!b) return;
+      state.branding = Object.assign({}, state.branding, b);
+      const title = state.branding.app_title || 'Kamus Bahasa Fakfak-Indonesia';
+      const sub = state.branding.app_subtitle || '';
+      const tab = state.branding.tab_title || title;
+      const logoSrc = state.branding.logo_data || state.branding.logo_url || '';
+
+      $('hdrTitle').textContent = title;
+      $('hdrSubtitle').textContent = sub;
+      document.title = tab;
+
+      const hasLogo = Boolean(logoSrc);
+      $('hdrLogoImg').classList.toggle('hidden', !hasLogo);
+      $('hdrLogoSvg').classList.toggle('hidden', hasLogo);
+      $('brandPrevImg').classList.toggle('hidden', !hasLogo);
+      $('brandPrevFallback').classList.toggle('hidden', hasLogo);
+      $('btnRemoveLogo').classList.toggle('hidden', !hasLogo);
+      if (hasLogo) {
+        $('hdrLogoImg').src = logoSrc;
+        $('brandPrevImg').src = logoSrc;
+        $('dynamicFavicon').href = logoSrc;
+        $('dynamicAppleIcon').href = logoSrc;
+      } else {
+        $('dynamicFavicon').href = '';
+        $('dynamicAppleIcon').href = '';
+      }
+
+      if ($('bTitle')) $('bTitle').value = title;
+      if ($('bSubtitle')) $('bSubtitle').value = sub;
+      if ($('bTabTitle')) $('bTabTitle').value = tab;
+    }
+
+    $('logoFileInput').onchange = (ev) => {
+      const f = ev.target.files[0];
+      if (!f) return;
+      showLoader('Memproses & mengompres logo...', 'Agar ringan saat offline di APK');
+      const r = new FileReader();
+      r.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const size = 128;
+          const cv = document.createElement('canvas');
+          cv.width = size; cv.height = size;
+          const ctx = cv.getContext('2d');
+          ctx.clearRect(0, 0, size, size);
+          const scale = Math.min(size / img.width, size / img.height);
+          const w = img.width * scale, h = img.height * scale;
+          ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+          const dataUrl = cv.toDataURL('image/png', 0.85);
+          state.branding.logo_data = dataUrl;
+          state.branding.logo_url = '';
+          state.pendingLogoNew = true;
+          applyBranding(state.branding);
+          hideLoader();
+          toast('Logo siap disimpan! Klik Simpan Pengaturan Tampilan.', 'ok');
+        };
+        img.onerror = () => { hideLoader(); toast('File gambar tidak valid.', 'err'); };
+        img.src = r.result;
+      };
+      r.readAsDataURL(f);
+    };
+
+    $('btnRemoveLogo').onclick = () => {
+      state.branding.logo_data = '';
+      state.branding.logo_url = '';
+      state.pendingLogoNew = false;
+      $('logoFileInput').value = '';
+      applyBranding(state.branding);
+    };
+
+    $('brandingForm').onsubmit = async (ev) => {
+      ev.preventDefault();
+      if (!state.session || state.session.user.role !== 'admin') {
+        $('loginModal').classList.remove('hidden');
+        return toast('Hanya Admin yang dapat mengubah logo & header.', 'warn');
+      }
+      const payload = {
+        app_title: $('bTitle').value.trim() || 'Kamus Bahasa Fakfak-Indonesia',
+        app_subtitle: $('bSubtitle').value.trim(),
+        tab_title: $('bTabTitle').value.trim() || $('bTitle').value.trim(),
+        logo_data: state.branding.logo_data || '',
+        logo_url: state.branding.logo_url || '',
+        upload_new_logo: state.pendingLogoNew
+      };
+      const res = await gasCall('saveBranding', { token: state.session.token, branding: payload }, 'Menyimpan tampilan & logo...', 'Memperbarui Pengaturan Spreadsheet & cache offline');
+      if (res.localMode) {
+        applyBranding(payload);
+      } else if (res.ok && res.branding) {
+        applyBranding(res.branding);
+      } else {
+        return toast(res.error || 'Gagal menyimpan pengaturan.', 'err');
+      }
+      state.pendingLogoNew = false;
+      lsSet('branding', state.branding);
+      toast('Logo, header & nama link berhasil diperbarui!', 'ok');
+    };
+
+    function renderDashboard() {
+      const total = state.entries.length;
+      $('kpiTotal').textContent = total;
+      $('kpiAudio').textContent = state.entries.filter((e) => e.audio_url || e.audio_base64).length;
+      $('kpiPending').textContent = state.entries.filter((e) => e.status_verifikasi === 'menunggu').length;
+      $('kpiMode').textContent = IS_GAS ? 'Web Live' : (getRemoteApiUrl() ? 'APK Online' : 'Offline Lokal');
+      if ($('apkApiUrlInput')) $('apkApiUrlInput').value = getRemoteApiUrl();
+      if ($('apkApiWrap')) $('apkApiWrap').classList.toggle('hidden', IS_GAS);
+      $('connDesc').textContent = IS_GAS
+        ? 'Terhubung langsung ke Google Spreadsheet & Folder Audio Google Drive melalui CacheService cepat.'
+        : 'Berjalan dalam mode preview lokal. Setelah ditempel ke Google Apps Script, koneksi ke Spreadsheet & Drive otomatis aktif.';
+
+      const counts = {};
+      state.entries.forEach((e) => { counts[e.kategori] = (counts[e.kategori] || 0) + 1; });
+      const mx = Math.max(1, ...Object.values(counts));
+      $('catBars').innerHTML = Object.entries(counts).sort((a,b) => b[1]-a[1]).map(([k,v]) =>
+        `<div><div class="row-between" style="font-size:12px"><span>${esc(catName(k))}</span><b>${v}</b></div><div class="bar-bg"><div class="bar-fill" style="width:${Math.round(v/mx*100)}%"></div></div></div>`
+      ).join('');
+
+      const isAdmin = state.session && state.session.user && state.session.user.role === 'admin';
+      $('roleNote').textContent = isAdmin ? 'Akses penuh Admin' : 'Login Admin untuk verifikasi & hapus';
+      const sorted = [...state.entries].sort((a,b) => (a.status_verifikasi==='menunggu' ? -1 : 1)).slice(0, 15);
+      $('adminBody').innerHTML = sorted.map((e) => `<tr>
+        <td><b>${esc(e.kata_fakfak)}</b></td>
+        <td>${esc(e.arti_indonesia)}</td>
+        <td>${(e.audio_url || e.audio_file_id || e.audio_base64) ? '<span style="color:#059669;font-weight:700">Ada</span>' : '-'}</td>
+        <td><span class="badge ${e.status_verifikasi==='terverifikasi'?'b-em':'b-warn'}">${esc(e.status_verifikasi)}</span></td>
+        <td style="text-align:right;white-space:nowrap">
+          ${isAdmin && e.status_verifikasi==='menunggu' ? `<button class="btn btn-primary btn-sm" data-ver="${esc(e.id)}">Setujui</button> ` : ''}
+          ${isAdmin ? `<button class="btn btn-outline btn-sm" style="color:#dc2626" data-adel="${esc(e.id)}">Hapus</button>` : '-'}
+        </td>
+      </tr>`).join('');
+      document.querySelectorAll('[data-ver]').forEach((b) => b.onclick = async () => {
+        const res = await gasCall('verifyEntry', { token: state.session.token, id: b.dataset.ver, status: 'terverifikasi' }, 'Memverifikasi kata...', 'Memperbarui status di Spreadsheet');
+        if (!res.localMode && !res.ok) return toast(res.error || 'Gagal verifikasi', 'err');
+        const it = state.entries.find((x) => x.id === b.dataset.ver); if (it) it.status_verifikasi = 'terverifikasi';
+        lsSet('entries', state.entries); renderDashboard(); renderEntries(); toast('Kata diverifikasi!', 'ok');
+      });
+      document.querySelectorAll('[data-adel]').forEach((b) => b.onclick = () => handleDeleteEntry(b.dataset.adel));
+
+      $('usersBody').innerHTML = state.users.map((u) => `<tr>
+        <td style="font-family:monospace;font-weight:700">${esc(u.username)}<div style="font-size:10px;color:#78716c;font-weight:400">${esc(u.id)}</div></td>
+        <td>${esc(u.nama)}${u.aktif === false ? ' <span class="badge b-warn">Nonaktif</span>' : ''}</td>
+        <td style="text-transform:capitalize">${esc(u.role)}</td>
+        <td style="text-align:right;white-space:nowrap">
+          ${isAdmin ? `<button class="btn btn-outline btn-sm" data-uedit="${esc(u.id)}">Edit</button> ` : ''}
+          ${isAdmin && u.id !== state.session.user.userId ? `<button class="btn btn-outline btn-sm" style="color:#dc2626" data-udel="${esc(u.id)}">Hapus</button>` : ''}
+        </td>
+      </tr>`).join('');
+      document.querySelectorAll('[data-uedit]').forEach((b) => b.onclick = () => openUserModal(b.dataset.uedit));
+      document.querySelectorAll('[data-udel]').forEach((b) => b.onclick = async () => {
+        const ok = await askConfirm('Hapus pengguna ini?'); if (!ok) return;
+        const res = await gasCall('deleteUser', { token: state.session.token, id: b.dataset.udel }, 'Menghapus pengguna...', 'Memperbarui sheet Pengguna');
+        if (!res.localMode && !res.ok) return toast(res.error || 'Gagal', 'err');
+        state.users = state.users.filter((u) => u.id !== b.dataset.udel);
+        lsSet('users', state.users); renderDashboard(); toast('Pengguna dihapus', 'ok');
+      });
+    }
+
+    function openUserModal(editId) {
+      $('userForm').reset();
+      if (editId) {
+        const u = state.users.find((x) => x.id === editId);
+        if (!u) return;
+        $('userModalTitle').textContent = 'Edit Pengguna: ' + u.username;
+        $('uOrigId').value = u.id;
+        $('uId').value = u.id;
+        $('uUser').value = u.username;
+        $('uNama').value = u.nama;
+        $('uRole').value = u.role || 'kontributor';
+        $('uAktif').value = u.aktif === false ? 'TIDAK' : 'YA';
+        $('uPass').value = '';
+        $('uPass').required = false;
+        $('uPassHint').textContent = '(kosongkan jika tidak diganti)';
+      } else {
+        $('userModalTitle').textContent = 'Tambah Pengguna';
+        $('uOrigId').value = '';
+        $('uId').value = '';
+        $('uAktif').value = 'YA';
+        $('uPass').required = true;
+        $('uPassHint').textContent = '(wajib untuk user baru)';
+      }
+      $('userModal').classList.remove('hidden');
+    }
+    $('btnAddUser').onclick = () => openUserModal(null);
+
+    $('userForm').onsubmit = async (ev) => {
+      ev.preventDefault();
+      if (!state.session || state.session.user.role !== 'admin') return toast('Khusus Admin!', 'warn');
+      const origId = $('uOrigId').value.trim();
+      const u = {
+        original_id: origId,
+        id: $('uId').value.trim(),
+        username: $('uUser').value.trim().toLowerCase(),
+        nama: $('uNama').value.trim(),
+        role: $('uRole').value,
+        aktif: $('uAktif').value !== 'TIDAK',
+        password: $('uPass').value
+      };
+      const loadTitle = origId ? 'Menyimpan perubahan user...' : 'Menambahkan pengguna...';
+      const res = await gasCall('saveUser', { token: state.session.token, user: u }, loadTitle, 'Memperbarui sheet Pengguna');
+      if (res.localMode) {
+        if (origId) {
+          const i = state.users.findIndex((x) => x.id === origId);
+          if (i !== -1) {
+            state.users[i] = {
+              ...state.users[i],
+              id: u.id || origId,
+              username: u.username,
+              nama: u.nama,
+              role: u.role,
+              aktif: u.aktif,
+              pass: u.password ? u.password : state.users[i].pass
+            };
+          }
+        } else {
+          state.users.push({ id: u.id || ('USR-' + Date.now()), username: u.username, nama: u.nama, role: u.role, aktif: u.aktif, pass: u.password });
+        }
+      } else if (res.ok && res.users) {
+        state.users = res.users;
+        // Perbarui sesi lokal jika admin mengedit akunnya sendiri
+        if (origId && state.session.user.userId === origId) {
+          state.session.user.userId = u.id || origId;
+          state.session.user.username = u.username;
+          state.session.user.nama = u.nama;
+          state.session.user.role = u.role;
+          lsSet('session', state.session);
+        }
+      } else {
+        return toast(res.error || 'Gagal menyimpan pengguna', 'err');
+      }
+      lsSet('users', state.users);
+      $('userModal').classList.add('hidden');
+      renderDashboard();
+      toast(origId ? 'Data pengguna berhasil diperbarui!' : 'Pengguna berhasil ditambahkan!', 'ok');
+    };
+
+    $('btnExportCsv').onclick = () => {
+      const hdr = 'id,kata_fakfak,arti_indonesia,pelafalan,dialek,kategori,contoh_fakfak,contoh_indonesia,sumber,status_verifikasi\n';
+      const rows = state.entries.map((e) => [e.id,e.kata_fakfak,e.arti_indonesia,e.pelafalan,e.dialek,e.kategori,e.contoh_fakfak,e.contoh_indonesia,e.sumber,e.status_verifikasi].map((v) => '"' + String(v||'').replace(/"/g,'""') + '"').join(',')).join('\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([hdr + rows], { type: 'text/csv;charset=utf-8;' })); a.download = 'kamus_fakfak.csv'; a.click();
+      toast('CSV berhasil diunduh!', 'ok');
+    };
+
+    // =====================================================
+    // BOOTSTRAP SUPER CEPAT (CACHE LOKAL + REFRESH SERVER)
+    // =====================================================
+    async function cacheMissingAudiosBackground() {
+      const list = state.entries.filter((e) => e.audio_file_id && !e.dihapus);
+      if (list.length === 0) return;
+      for (let i = 0; i < list.length; i++) {
+        const fid = list[i].audio_file_id;
+        const already = await idbGetAudio(fid);
+        if (already) { state.audioCache[fid] = already; continue; }
+        const res = await gasCall('getAudioData', { fileId: fid }, '', '', true);
+        if (res && res.ok && res.dataUrl) {
+          state.audioCache[fid] = res.dataUrl;
+          await idbPutAudio(fid, res.dataUrl);
+        }
+      }
+    }
+
+    async function loadFromServer(showLoad) {
+      const res = await gasCall('bootstrap', {}, 'Menyinkronkan kamus...', 'Mengambil kata & pembaruan terbaru', !showLoad);
+      if (res && res.ok && Array.isArray(res.entries)) {
+        state.entries = res.entries;
+        lsSet('entries', state.entries);
+        if (res.branding) {
+          applyBranding(res.branding);
+          lsSet('branding', state.branding);
+        }
+        if (res.ms !== undefined) $('speedBadge').textContent = `⚡ ${res.ms} ms • Offline siap`;
+        renderEntries();
+        if (showLoad) toast(`Tersinkron (${state.entries.length} kata). Mengunduh audio offline...`, 'ok');
+        cacheMissingAudiosBackground();
+      } else if (res && res.localMode && showLoad) {
+        toast('Mode offline aktif (data tersimpan di perangkat).', 'ok');
+      }
+    }
+
+    $('btnSync').onclick = () => loadFromServer(true);
+    $('btnDashSync').onclick = () => loadFromServer(true);
+
+    function applyTheme(t) {
+      state.theme = t || 'pala';
+      document.body.setAttribute('data-theme', state.theme);
+      lsSet('theme', state.theme);
+      document.querySelectorAll('[data-set-theme]').forEach((b) => b.classList.toggle('active', b.dataset.setTheme === state.theme));
+    }
+    function applyLayout(l) {
+      state.layout = l || 'grid';
+      document.body.setAttribute('data-layout', state.layout);
+      lsSet('layout', state.layout);
+      document.querySelectorAll('[data-set-layout]').forEach((b) => b.classList.toggle('active', b.dataset.setLayout === state.layout));
+    }
+    $('btnTheme').onclick = () => $('themeModal').classList.remove('hidden');
+    document.querySelectorAll('[data-set-theme]').forEach((b) => b.onclick = () => { applyTheme(b.dataset.setTheme); toast('Tema diubah!', 'ok'); });
+    document.querySelectorAll('[data-set-layout]').forEach((b) => b.onclick = () => { applyLayout(b.dataset.setLayout); toast('Tata letak diubah!', 'ok'); });
+
+    if ($('btnSaveApiUrl')) {
+      $('btnSaveApiUrl').onclick = () => {
+        const url = $('apkApiUrlInput').value.trim();
+        lsSet('apiUrl', url);
+        toast(url ? 'URL Backend disimpan! Memulai sinkronisasi...' : 'URL dikosongkan (mode offline).', 'ok');
+        if (url) loadFromServer(true);
+      };
+    }
+
+    window.addEventListener('online', () => {
+      $('statusDot').classList.remove('offline');
+      if (IS_GAS || getRemoteApiUrl()) loadFromServer(false);
+    });
+    window.addEventListener('offline', () => {
+      $('statusDot').classList.add('offline');
+    });
+
+    async function init() {
+      await openIDB();
+      // 1. Tampilkan cache lokal seketika (0ms blank screen!)
+      state.entries = lsGet('entries', SEED_ENTRIES);
+      state.users = lsGet('users', LOCAL_USERS);
+      state.favorites = lsGet('fav', []);
+      state.session = lsGet('session', null);
+      applyTheme(lsGet('theme', 'pala'));
+      applyLayout(lsGet('layout', 'grid'));
+      const cachedBrand = lsGet('branding', null);
+      if (cachedBrand) applyBranding(cachedBrand);
+      renderChips();
+      updateAuthUI();
+      renderEntries();
+      $('statusDot').classList.toggle('offline', !navigator.onLine);
+
+      // 2. Jika di Google Apps Script Web App, sinkronisasi segar dari server
+      if (IS_GAS) {
+        $('micGasNotice').classList.remove('hidden');
+        await loadFromServer(true);
+      } else if (getRemoteApiUrl() && navigator.onLine) {
+        await loadFromServer(false);
+      }
+    }
+    init();
+  </script>
+</body>
+</html>
