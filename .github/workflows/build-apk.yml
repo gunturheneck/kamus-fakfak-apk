@@ -23,6 +23,14 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Setup Python & Pillow for Launcher Icon
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Pillow
+        run: pip install --quiet pillow
+
       - name: Install Capacitor dependencies
         run: npm install
 
@@ -32,6 +40,94 @@ jobs:
             npx cap add android
           fi
           npx cap sync android
+
+      - name: Apply Logo & App Title from GAS Server as Android Launcher Icon
+        env:
+          GAS_URL: "https://script.google.com/macros/s/AKfycbwgFKs8FF0HARiErX3oSpwXK2U9WLznP063A5Kf0Id3I9zUTa_-8Ya5GepqPclVjg7xUg/exec"
+        run: |
+          python3 - << 'PY'
+          import base64, io, json, os, urllib.request
+          from PIL import Image, ImageDraw
+
+          res_dir = "android/app/src/main/res"
+          logo_bytes = None
+          app_title = None
+
+          # 1. Prioritas: file logo.png lokal jika ada di repo
+          if os.path.exists("logo.png"):
+              with open("logo.png", "rb") as f:
+                  logo_bytes = f.read()
+              print("Menggunakan logo.png lokal dari repository.")
+
+          # 2. Ambil logo & judul terbaru langsung dari server GAS (?mode=ping)
+          try:
+              req = urllib.request.Request(os.environ["GAS_URL"] + "?mode=ping", headers={"User-Agent": "Mozilla/5.0"})
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  data = json.loads(resp.read().decode("utf-8"))
+              branding = data.get("branding") or {}
+              app_title = branding.get("app_title") or None
+              if not logo_bytes:
+                  logo_data = branding.get("logo_data") or ""
+                  logo_url = branding.get("logo_url") or ""
+                  if logo_data and "," in logo_data:
+                      logo_bytes = base64.b64decode(logo_data.split(",", 1)[1])
+                      print("Logo diambil dari branding.logo_data GAS.")
+                  elif logo_url:
+                      with urllib.request.urlopen(urllib.request.Request(logo_url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as ir:
+                          logo_bytes = ir.read()
+                      print("Logo diambil dari branding.logo_url Drive.")
+          except Exception as e:
+              print("Info: gagal mengambil branding dari GAS:", e)
+
+          # 3. Buat ikon APK Android semua ukuran (square, round, adaptive foreground)
+          if logo_bytes:
+              img = Image.open(io.BytesIO(logo_bytes)).convert("RGBA")
+              sizes = {
+                  "mipmap-mdpi": 48,
+                  "mipmap-hdpi": 72,
+                  "mipmap-xhdpi": 96,
+                  "mipmap-xxhdpi": 144,
+                  "mipmap-xxxhdpi": 192,
+              }
+              fg_sizes = {
+                  "mipmap-mdpi": 108,
+                  "mipmap-hdpi": 162,
+                  "mipmap-xhdpi": 216,
+                  "mipmap-xxhdpi": 324,
+                  "mipmap-xxxhdpi": 432,
+              }
+              for folder, sz in sizes.items():
+                  out_dir = os.path.join(res_dir, folder)
+                  os.makedirs(out_dir, exist_ok=True)
+                  # Square icon
+                  sq = Image.new("RGBA", (sz, sz), (255, 255, 255, 0))
+                  fit = img.copy()
+                  fit.thumbnail((sz, sz), Image.Resampling.LANCZOS)
+                  sq.paste(fit, ((sz - fit.width) // 2, (sz - fit.height) // 2), fit)
+                  sq.save(os.path.join(out_dir, "ic_launcher.png"))
+                  # Round icon
+                  mask = Image.new("L", (sz, sz), 0)
+                  ImageDraw.Draw(mask).ellipse((0, 0, sz, sz), fill=255)
+                  rnd = Image.new("RGBA", (sz, sz), (255, 255, 255, 0))
+                  rnd.paste(sq, (0, 0), mask)
+                  rnd.save(os.path.join(out_dir, "ic_launcher_round.png"))
+                  # Adaptive foreground (padded 68% agar tidak terpotong di HP)
+                  fsz = fg_sizes[folder]
+                  inner = int(fsz * 0.68)
+                  fg = Image.new("RGBA", (fsz, fsz), (255, 255, 255, 0))
+                  fit_fg = img.copy()
+                  fit_fg.thumbnail((inner, inner), Image.Resampling.LANCZOS)
+                  fg.paste(fit_fg, ((fsz - fit_fg.width) // 2, (fsz - fit_fg.height) // 2), fit_fg)
+                  fg.save(os.path.join(out_dir, "ic_launcher_foreground.png"))
+              # Hapus background hijau default adaptive icon agar logo tampil bersih di latar putih
+              bg_xml = os.path.join(res_dir, "values", "ic_launcher_background.xml")
+              if os.path.exists(bg_xml):
+                  with open(bg_xml, "w", encoding="utf-8") as bf:
+                      bf.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#FFFFFF</color>\n</resources>\n')
+              print("Semua ikon launcher Android berhasil diperbarui dari logo GAS!")
+          else:
+              print("Belum ada logo kustom di GAS, menggunakan ikon default Capacitor.")
+          PY
 
       - name: Grant microphone permission in AndroidManifest
         run: |
