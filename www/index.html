@@ -674,6 +674,21 @@
         </div>
       </div>
 
+      <div class="card stack" id="historyCard">
+        <div class="row-between">
+          <div>
+            <h3 style="font-size:14px;font-weight:800">Riwayat Perubahan &amp; Catatan Verifikasi</h3>
+            <p style="font-size:11px;color:var(--muted)">Kontributor dapat melihat status persetujuan maupun catatan revisi dari admin.</p>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Waktu</th><th>Kata</th><th>Status</th><th>Catatan</th><th>Oleh</th></tr></thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </div>
+
       <div class="card stack" id="adminUsersCard">
         <div class="row-between">
           <h3 style="font-size:14px;font-weight:800">Kelola Pengguna</h3>
@@ -767,6 +782,22 @@
         <div><label class="label">Password <span id="uPassHint" style="font-weight:400;color:#78716c">(wajib untuk user baru)</span></label><input id="uPass" class="input" type="password" placeholder="Kosongkan jika tidak diubah" /></div>
         <button class="btn btn-primary" type="submit">Simpan Pengguna</button>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL CATATAN VERIFIKASI ADMIN -->
+  <div id="noteModal" class="modal-bg hidden">
+    <div class="modal" style="max-width:360px">
+      <div class="row-between">
+        <h3 style="font-size:15px;font-weight:800">Catatan Revisi / Penolakan</h3>
+        <button class="search-clr" style="position:static;transform:none" data-close="noteModal">&times;</button>
+      </div>
+      <p id="noteWordLabel" style="font-size:12px;color:var(--muted)"></p>
+      <textarea id="noteText" class="textarea" rows="3" placeholder="Contoh: Pelafalan kurang jelas, mohon rekam ulang..."></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button class="btn btn-outline btn-sm" type="button" data-close="noteModal">Batal</button>
+        <button id="btnSendNote" class="btn btn-pala btn-sm" type="button">Kirim Catatan</button>
+      </div>
     </div>
   </div>
 
@@ -872,6 +903,8 @@
       theme: 'pala',
       layout: 'grid',
       syncQueue: [],
+      dataVersion: '',
+      history: [],
       categories: [],
       dialects: ['Bahasa Iha', 'Mbaham', 'Fakfak Umum', 'Fakfak Umum (KBBI)']
     };
@@ -892,17 +925,22 @@
     // =====================================================
     let loaderInterval = null;
     let loaderStart = 0;
-    function showLoader(title, sub) {
+    function showLoader(title, sub, showTimer) {
       $('loaderTitle').textContent = title || 'Memproses data...';
       $('loaderSub').textContent = sub || 'Mohon tunggu sebentar';
-      $('loaderTimer').textContent = '0.0 dtk';
-      $('loaderOverlay').classList.remove('hidden');
-      loaderStart = performance.now();
       clearInterval(loaderInterval);
-      loaderInterval = setInterval(() => {
-        const s = ((performance.now() - loaderStart) / 1000).toFixed(1);
-        $('loaderTimer').textContent = s + ' dtk';
-      }, 100);
+      if (showTimer) {
+        $('loaderTimer').textContent = '0.0 dtk';
+        $('loaderTimer').classList.remove('hidden');
+        loaderStart = performance.now();
+        loaderInterval = setInterval(() => {
+          const sec = ((performance.now() - loaderStart) / 1000).toFixed(1);
+          $('loaderTimer').textContent = sec + ' dtk';
+        }, 100);
+      } else {
+        $('loaderTimer').classList.add('hidden');
+      }
+      $('loaderOverlay').classList.remove('hidden');
     }
     function hideLoader() {
       clearInterval(loaderInterval);
@@ -987,9 +1025,9 @@
     }
 
     // Panggilan backend: otomatis pakai google.script.run (Web GAS) atau fetch POST (APK Android)
-    function gasCall(action, payload, loadTitle, loadSub, silent) {
+    function gasCall(action, payload, loadTitle, loadSub, silent, showTimer) {
       return new Promise((resolve) => {
-        if (!silent) showLoader(loadTitle, loadSub);
+        if (!silent) showLoader(loadTitle, loadSub, Boolean(showTimer));
         const done = (res) => { if (!silent) hideLoader(); resolve(res); };
 
         if (IS_GAS) {
@@ -1174,7 +1212,7 @@
               <div>
                 <span class="badge b-em">${esc(catName(e.kategori))}</span>
                 <span class="badge b-st">${esc(e.dialek)}</span>
-                ${e.status_verifikasi === 'menunggu' ? '<span class="badge b-warn">Menunggu</span>' : ''}
+                ${e.status_verifikasi === 'menunggu' ? '<span class="badge b-warn">Menunggu</span>' : (e.status_verifikasi === 'revisi' ? '<span class="badge" style="background:#fef2f2;color:#dc2626;border:1px solid #fecaca">Revisi</span>' : '')}
               </div>
               <div class="entry-word">${esc(primary)}</div>
               ${state.dir !== 'id-ff' && e.pelafalan ? `<div class="entry-phon">/${esc(e.pelafalan)}/</div>` : ''}
@@ -1348,6 +1386,7 @@
       $('loginModal').classList.add('hidden');
       renderEntries();
       toast('Selamat datang, ' + state.session.user.nama, 'ok');
+      if (IS_GAS || getRemoteApiUrl()) loadFromServer(false);
     };
 
     // =====================================================
@@ -1610,7 +1649,7 @@
       if (!state.session) { $('loginModal').classList.remove('hidden'); return toast('Silakan masuk dulu.', 'warn'); }
       if (state.parsedBulk.length === 0) return;
       const dupMode = $('dupMode').value;
-      const res = await gasCall('bulkImport', { token: state.session.token, entries: state.parsedBulk, duplicateMode: dupMode }, 'Mengimpor data kolektif...', `Mengirim ${state.parsedBulk.length} baris ke server`);
+      const res = await gasCall('bulkImport', { token: state.session.token, entries: state.parsedBulk, duplicateMode: dupMode }, 'Mengimpor data kolektif...', `Mengirim ${state.parsedBulk.length} baris ke server`, false, true);
       if (res.localMode) {
         state.parsedBulk.forEach((p, idx) => {
           if (p.status === 'Lewati') return;
@@ -1752,22 +1791,60 @@
       const isAdmin = state.session && state.session.user && state.session.user.role === 'admin';
       $('roleNote').textContent = isAdmin ? 'Akses penuh Admin' : 'Login Admin untuk verifikasi & hapus';
       const sorted = [...state.entries].sort((a,b) => (a.status_verifikasi==='menunggu' ? -1 : 1)).slice(0, 15);
-      $('adminBody').innerHTML = sorted.map((e) => `<tr>
-        <td><b>${esc(e.kata_fakfak)}</b></td>
-        <td>${esc(e.arti_indonesia)}</td>
-        <td>${(e.audio_url || e.audio_file_id || e.audio_base64) ? '<span style="color:#059669;font-weight:700">Ada</span>' : '-'}</td>
-        <td><span class="badge ${e.status_verifikasi==='terverifikasi'?'b-em':'b-warn'}">${esc(e.status_verifikasi)}</span></td>
-        <td style="text-align:right;white-space:nowrap">
-          ${isAdmin && e.status_verifikasi==='menunggu' ? `<button class="btn btn-primary btn-sm" data-ver="${esc(e.id)}">Setujui</button> ` : ''}
-          ${isAdmin ? `<button class="btn btn-outline btn-sm" style="color:#dc2626" data-adel="${esc(e.id)}">Hapus</button>` : '-'}
-        </td>
-      </tr>`).join('');
+      $('adminBody').innerHTML = sorted.map((e) => {
+        const hasAud = Boolean(e.audio_url || e.audio_file_id || e.audio_base64);
+        const stCls = e.status_verifikasi === 'terverifikasi' ? 'b-em' : 'b-warn';
+        return `<tr>
+          <td><b>${esc(e.kata_fakfak)}</b></td>
+          <td>${esc(e.arti_indonesia)}</td>
+          <td>${hasAud ? `<button class="btn btn-outline btn-sm" data-aplay="${esc(e.id)}">🔊 Putar</button>` : '-'}</td>
+          <td><span class="badge ${stCls}">${esc(e.status_verifikasi)}</span></td>
+          <td style="text-align:right;white-space:nowrap">
+            ${isAdmin && e.status_verifikasi !== 'terverifikasi' ? `<button class="btn btn-primary btn-sm" data-ver="${esc(e.id)}">Terima</button> ` : ''}
+            ${isAdmin ? `<button class="btn btn-pala btn-sm" data-note="${esc(e.id)}">Catatan</button> ` : ''}
+            ${isAdmin ? `<button class="btn btn-outline btn-sm" style="color:#dc2626" data-adel="${esc(e.id)}">Hapus</button>` : '-'}
+          </td>
+        </tr>`;
+      }).join('');
+      document.querySelectorAll('[data-aplay]').forEach((b) => b.onclick = () => playWordAudio(b.dataset.aplay));
       document.querySelectorAll('[data-ver]').forEach((b) => b.onclick = async () => {
-        const res = await gasCall('verifyEntry', { token: state.session.token, id: b.dataset.ver, status: 'terverifikasi' }, 'Memverifikasi kata...', 'Memperbarui status di server');
+        const res = await gasCall('verifyEntry', { token: state.session.token, id: b.dataset.ver, status: 'terverifikasi', catatan: 'Disetujui admin' }, 'Memverifikasi kata...', 'Menyimpan keputusan ke server');
         if (!res.localMode && !res.ok) return toast(res.error || 'Gagal verifikasi', 'err');
         const it = state.entries.find((x) => x.id === b.dataset.ver); if (it) it.status_verifikasi = 'terverifikasi';
-        lsSet('entries', state.entries); renderDashboard(); renderEntries(); toast('Kata diverifikasi!', 'ok');
+        if (res.history) { state.history = res.history; lsSet('history', state.history); }
+        lsSet('entries', state.entries); renderDashboard(); renderEntries(); toast('Usulan kata diterima!', 'ok');
       });
+      document.querySelectorAll('[data-note]').forEach((b) => b.onclick = () => {
+        const it = state.entries.find((x) => x.id === b.dataset.note);
+        if (!it) return;
+        $('noteWordLabel').textContent = 'Kata: ' + it.kata_fakfak + ' (' + it.arti_indonesia + ')';
+        $('noteText').value = '';
+        $('noteModal').classList.remove('hidden');
+        $('btnSendNote').onclick = async () => {
+          const catatan = $('noteText').value.trim();
+          if (!catatan) return toast('Isi catatan revisi terlebih dahulu.', 'warn');
+          $('noteModal').classList.add('hidden');
+          const res = await gasCall('verifyEntry', { token: state.session.token, id: it.id, status: 'revisi', catatan }, 'Menyimpan catatan...', 'Mengirim catatan ke riwayat kontributor');
+          if (!res.localMode && !res.ok) return toast(res.error || 'Gagal menyimpan catatan', 'err');
+          it.status_verifikasi = 'revisi';
+          if (res.history) { state.history = res.history; lsSet('history', state.history); }
+          else {
+            state.history.unshift({ waktu: new Date().toISOString(), kata_fakfak: it.kata_fakfak, keputusan: 'Perlu Revisi', catatan, admin: state.session.user.username });
+            lsSet('history', state.history);
+          }
+          lsSet('entries', state.entries); renderDashboard(); renderEntries(); toast('Catatan revisi tersimpan!', 'ok');
+        };
+      });
+
+      // Render riwayat perubahan & verifikasi
+      const hList = (state.history || []).slice(0, 25);
+      $('historyBody').innerHTML = hList.length === 0
+        ? '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:14px">Belum ada riwayat verifikasi.</td></tr>'
+        : hList.map((h) => {
+            const t = h.waktu ? new Date(h.waktu).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }) : '-';
+            const kCls = String(h.keputusan).includes('Terima') || String(h.keputusan).includes('Admin') ? 'b-em' : 'b-warn';
+            return `<tr><td style="white-space:nowrap;font-size:11px;color:var(--muted)">${esc(t)}</td><td><b>${esc(h.kata_fakfak)}</b></td><td><span class="badge ${kCls}">${esc(h.keputusan)}</span></td><td>${esc(h.catatan || '-')}</td><td>${esc(h.admin || h.pengusul || '-')}</td></tr>`;
+          }).join('');
       document.querySelectorAll('[data-adel]').forEach((b) => b.onclick = () => handleDeleteEntry(b.dataset.adel));
 
       $('usersBody').innerHTML = state.users.map((u) => `<tr>
@@ -1907,8 +1984,20 @@
 
     async function loadFromServer(showLoad) {
       await flushSyncQueue(showLoad);
-      const res = await gasCall('bootstrap', {}, 'Menyinkronkan kamus...', 'Mengunduh kata & pembaruan terbaru dari server', !showLoad);
+      const bootPayload = {
+        token: (state.session && state.session.token) ? state.session.token : '',
+        sinceVersion: showLoad ? '' : (state.dataVersion || ''),
+        force: Boolean(showLoad)
+      };
+      const res = await gasCall('bootstrap', bootPayload, 'Menyinkronkan kamus...', 'Memeriksa pembaruan terbaru dari server', !showLoad);
+      if (res && res.ok && res.unchanged) {
+        if (Array.isArray(res.users)) { state.users = res.users; lsSet('users', state.users); }
+        return;
+      }
       if (res && res.ok && Array.isArray(res.entries)) {
+        if (res.version) { state.dataVersion = String(res.version); lsSet('dataVersion', state.dataVersion); }
+        if (Array.isArray(res.users)) { state.users = res.users; lsSet('users', state.users); }
+        if (Array.isArray(res.history)) { state.history = res.history; lsSet('history', state.history); }
         state.entries = res.entries;
         lsSet('entries', state.entries);
         if (Array.isArray(res.categories) && res.categories.length) {
@@ -1927,6 +2016,7 @@
         const qInfo = state.syncQueue.length > 0 ? ` • ${state.syncQueue.length} antre` : '';
         if (res.ms !== undefined) $('speedBadge').textContent = `⚡ ${res.ms} ms • Offline siap${qInfo}`;
         renderEntries();
+        if (!$('view-dashboard').classList.contains('hidden')) renderDashboard();
         if (showLoad) toast(`Tersinkron (${state.entries.length} kata). Mengunduh audio offline...`, 'ok');
         cacheMissingAudiosBackground();
       } else if (res && res.localMode && showLoad) {
@@ -1988,6 +2078,8 @@
       state.users = lsGet('users', LOCAL_USERS);
       state.favorites = lsGet('fav', []);
       state.syncQueue = lsGet('queue', []);
+      state.dataVersion = lsGet('dataVersion', '');
+      state.history = lsGet('history', []);
       state.categories = lsGet('categories', CATEGORIES.filter((c) => c.kode !== 'all'));
       state.dialects = lsGet('dialects', ['Bahasa Iha', 'Mbaham', 'Fakfak Umum', 'Fakfak Umum (KBBI)']);
       $('btnAddDialect').onclick = handleAddDialect;
@@ -2011,6 +2103,12 @@
       } else if (getRemoteApiUrl() && navigator.onLine) {
         await loadFromServer(false);
       }
+      // Sinkronisasi real-time ringan setiap 45 detik saat aplikasi aktif & online
+      setInterval(() => {
+        if (document.visibilityState === 'visible' && navigator.onLine && (IS_GAS || getRemoteApiUrl())) {
+          loadFromServer(false);
+        }
+      }, 45000);
     }
     init();
   </script>
